@@ -6,6 +6,53 @@
       "body": {
         "data": [
           {
+            "id": "317e03834065a236-01",
+            "dblId": "317e03834065a236",
+            "relatedDbl": null,
+            "name": "Berean Standard Bible",
+            "nameLocal": "Berean Standard Bible",
+            "abbreviation": "BSB",
+            "abbreviationLocal": "BSB",
+            "description": null,
+            "descriptionLocal": null,
+            "language": {
+              "id": "eng",
+              "name": "English",
+              "nameLocal": "English",
+              "script": "Latin",
+              "scriptDirection": "LTR"
+            },
+            "countries": [
+              {
+                "id": "US",
+                "name": "United States of America",
+                "nameLocal": "United States of America"
+              }
+            ],
+            "type": "text",
+            "updatedAt": "2026-11-20T07:02:37.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": false,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
+            "audioBibles": [
+              {
+                "id": "aadc8a2f4bdb467b-01",
+                "name": "Berean Standard Audio Bible - (Non-drama)",
+                "nameLocal": "Berean Standard Audio Bible - (Non-drama)",
+                "dblId": "aadc8a2f4bdb467b"
+              }
+            ]
+          },
+          {
             "id": "bba9f40183526463-01",
             "dblId": "bba9f40183526463",
             "relatedDbl": null,
@@ -155,43 +202,20 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2025-10-01T02:35:46.000Z",
-            "audioBibles": []
-          },
-          {
-            "id": "317e03834065a236-01",
-            "dblId": "317e03834065a236",
-            "relatedDbl": null,
-            "name": "Berean Standard Bible",
-            "nameLocal": "Berean Standard Bible",
-            "abbreviation": "BSB",
-            "abbreviationLocal": "BSB",
-            "description": null,
-            "descriptionLocal": null,
-            "language": {
-              "id": "eng",
-              "name": "English",
-              "nameLocal": "English",
-              "script": "Latin",
-              "scriptDirection": "LTR"
+            "updatedAt": "2026-11-20T11:29:32.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": false,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": false,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
             },
-            "countries": [
-              {
-                "id": "US",
-                "name": "United States of America",
-                "nameLocal": "United States of America"
-              }
-            ],
-            "type": "text",
-            "updatedAt": "2026-10-27T02:20:05.000Z",
-            "audioBibles": [
-              {
-                "id": "aadc8a2f4bdb467b-01",
-                "name": "Berean Standard Audio Bible - (Non-drama)",
-                "nameLocal": "Berean Standard Audio Bible - (Non-drama)",
-                "dblId": "aadc8a2f4bdb467b"
-              }
-            ]
+            "audioBibles": []
           },
           {
             "id": "6bab4d6c61b31b80-01",
@@ -218,7 +242,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2025-09-28T23:33:05.000Z",
+            "updatedAt": "2026-11-20T05:44:52.000Z",
+            "features": {
+              "footnotes": false,
+              "crossReferences": false,
+              "sectionHeadings": false,
+              "poetry": true,
+              "wordsOfJesus": false,
+              "divineName": "smallCaps",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": true,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -251,7 +287,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2025-09-28T19:38:01.000Z",
+            "updatedAt": "2026-11-20T06:05:23.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": false,
+              "poetry": false,
+              "wordsOfJesus": false,
+              "divineName": "smallCaps",
+              "introductions": true,
+              "verseRanges": true,
+              "verseSegments": true,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -279,7 +327,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2026-05-17T02:25:54.000Z",
+            "updatedAt": "2026-11-20T10:22:16.000Z",
+            "features": {
+              "footnotes": false,
+              "crossReferences": false,
+              "sectionHeadings": false,
+              "poetry": true,
+              "wordsOfJesus": false,
+              "divineName": "smallCaps",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": true,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -322,7 +382,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2025-11-25T02:20:42.000Z",
+            "updatedAt": "2026-11-20T11:43:04.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": false,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "marked",
+              "introductions": false,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -345,12 +417,24 @@
             "countries": [
               {
                 "id": "US",
-                "name": "United States",
-                "nameLocal": "United States"
+                "name": "United States of America",
+                "nameLocal": "United States of America"
               }
             ],
             "type": "text",
-            "updatedAt": "2025-09-26T12:40:52.000Z",
+            "updatedAt": "2026-11-20T06:11:40.000Z",
+            "features": {
+              "footnotes": false,
+              "crossReferences": false,
+              "sectionHeadings": false,
+              "poetry": true,
+              "wordsOfJesus": false,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -378,7 +462,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2025-10-15T19:44:48.000Z",
+            "updatedAt": "2026-11-20T06:13:10.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": false,
+              "sectionHeadings": false,
+              "poetry": false,
+              "wordsOfJesus": false,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -406,7 +502,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2025-10-01T06:20:50.000Z",
+            "updatedAt": "2026-11-20T05:39:37.000Z",
+            "features": {
+              "footnotes": false,
+              "crossReferences": false,
+              "sectionHeadings": false,
+              "poetry": false,
+              "wordsOfJesus": false,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -434,80 +542,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2025-10-01T04:15:25.000Z",
-            "audioBibles": []
-          },
-          {
-            "id": "de4e12af7f28f599-01",
-            "dblId": "de4e12af7f28f599",
-            "relatedDbl": null,
-            "name": "King James (Authorised) Version",
-            "nameLocal": "King James Version",
-            "abbreviation": "engKJV",
-            "abbreviationLocal": "KJV",
-            "description": "Ecumenical",
-            "descriptionLocal": "Ecumenical",
-            "language": {
-              "id": "eng",
-              "name": "English",
-              "nameLocal": "English",
-              "script": "Latin",
-              "scriptDirection": "LTR"
+            "updatedAt": "2026-11-20T05:25:28.000Z",
+            "features": {
+              "footnotes": false,
+              "crossReferences": false,
+              "sectionHeadings": false,
+              "poetry": false,
+              "wordsOfJesus": false,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
             },
-            "countries": [
-              {
-                "id": "GB",
-                "name": "United Kingdom of Great Britain and Northern Ireland",
-                "nameLocal": "United Kingdom of Great Britain and Northern Ireland"
-              },
-              {
-                "id": "AS",
-                "name": "American Samoa",
-                "nameLocal": "American Samoa"
-              },
-              {
-                "id": "AU",
-                "name": "Australia",
-                "nameLocal": "Australia"
-              },
-              {
-                "id": "CA",
-                "name": "Canada",
-                "nameLocal": "Canada"
-              },
-              {
-                "id": "NZ",
-                "name": "New Zealand",
-                "nameLocal": "New Zealand"
-              },
-              {
-                "id": "PG",
-                "name": "Papua New Guinea",
-                "nameLocal": "Papua New Guinea"
-              },
-              {
-                "id": "VI",
-                "name": "Virgin Islands, U.S.",
-                "nameLocal": "Virgin Islands, U.S."
-              },
-              {
-                "id": "US",
-                "name": "United States of America",
-                "nameLocal": "United States of America"
-              },
-              {
-                "id": "UM",
-                "name": "United States Minor Outlying Islands",
-                "nameLocal": "United States Minor Outlying Islands"
-              },
-              {
-                "id": "KE",
-                "name": "Kenya",
-                "nameLocal": "Kenya"
-              }
-            ],
-            "type": "text",
-            "updatedAt": "2026-09-18T02:24:33.000Z",
             "audioBibles": []
           },
           {
@@ -580,7 +627,104 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2026-09-18T02:26:09.000Z",
+            "updatedAt": "2026-11-20T11:30:06.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": false,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "marked",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
+            "audioBibles": []
+          },
+          {
+            "id": "de4e12af7f28f599-01",
+            "dblId": "de4e12af7f28f599",
+            "relatedDbl": null,
+            "name": "King James (Authorised) Version",
+            "nameLocal": "King James Version",
+            "abbreviation": "engKJV",
+            "abbreviationLocal": "KJV",
+            "description": "Ecumenical",
+            "descriptionLocal": "Ecumenical",
+            "language": {
+              "id": "eng",
+              "name": "English",
+              "nameLocal": "English",
+              "script": "Latin",
+              "scriptDirection": "LTR"
+            },
+            "countries": [
+              {
+                "id": "GB",
+                "name": "United Kingdom of Great Britain and Northern Ireland",
+                "nameLocal": "United Kingdom of Great Britain and Northern Ireland"
+              },
+              {
+                "id": "AS",
+                "name": "American Samoa",
+                "nameLocal": "American Samoa"
+              },
+              {
+                "id": "AU",
+                "name": "Australia",
+                "nameLocal": "Australia"
+              },
+              {
+                "id": "CA",
+                "name": "Canada",
+                "nameLocal": "Canada"
+              },
+              {
+                "id": "NZ",
+                "name": "New Zealand",
+                "nameLocal": "New Zealand"
+              },
+              {
+                "id": "PG",
+                "name": "Papua New Guinea",
+                "nameLocal": "Papua New Guinea"
+              },
+              {
+                "id": "VI",
+                "name": "Virgin Islands, U.S.",
+                "nameLocal": "Virgin Islands, U.S."
+              },
+              {
+                "id": "US",
+                "name": "United States of America",
+                "nameLocal": "United States of America"
+              },
+              {
+                "id": "UM",
+                "name": "United States Minor Outlying Islands",
+                "nameLocal": "United States Minor Outlying Islands"
+              },
+              {
+                "id": "KE",
+                "name": "Kenya",
+                "nameLocal": "Kenya"
+              }
+            ],
+            "type": "text",
+            "updatedAt": "2026-11-20T11:30:29.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": false,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "marked",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -608,7 +752,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2026-08-07T02:18:52.000Z",
+            "updatedAt": "2026-11-20T10:27:21.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": false,
+              "divineName": "marked",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -636,7 +792,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2026-08-07T02:20:28.000Z",
+            "updatedAt": "2026-11-20T11:30:23.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": false,
+              "divineName": "marked",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -689,7 +857,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2026-09-24T02:15:44.000Z",
+            "updatedAt": "2026-11-20T05:42:29.000Z",
+            "features": {
+              "footnotes": false,
+              "crossReferences": false,
+              "sectionHeadings": false,
+              "poetry": false,
+              "wordsOfJesus": false,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -717,7 +897,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2025-10-01T00:51:28.000Z",
+            "updatedAt": "2026-11-20T11:28:47.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": false,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "smallCaps",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -745,7 +937,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2025-10-17T17:59:01.000Z",
+            "updatedAt": "2026-11-17T22:42:55.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": false,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "marked",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -774,6 +978,18 @@
             ],
             "type": "text",
             "updatedAt": "2025-10-28T16:18:52.000Z",
+            "features": {
+              "footnotes": false,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "smallCaps",
+              "introductions": false,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -801,7 +1017,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2026-06-12T02:20:46.000Z",
+            "updatedAt": "2026-11-20T07:21:15.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": false,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": true,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -829,7 +1057,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2024-06-29T05:31:23.000Z",
+            "updatedAt": "2026-11-19T20:27:04.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": false,
+              "sectionHeadings": false,
+              "poetry": false,
+              "wordsOfJesus": false,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": false
+            },
             "audioBibles": []
           },
           {
@@ -857,7 +1097,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2025-09-27T07:44:35.000Z",
+            "updatedAt": "2026-11-20T03:03:02.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": false,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": false,
+              "divineName": "marked",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -885,7 +1137,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2025-09-26T00:24:05.000Z",
+            "updatedAt": "2026-11-20T11:28:23.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": false,
+              "sectionHeadings": false,
+              "poetry": true,
+              "wordsOfJesus": false,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -918,7 +1182,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2025-10-15T21:32:02.000Z",
+            "updatedAt": "2026-11-20T10:08:56.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": false,
+              "divineName": "marked",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": false
+            },
             "audioBibles": []
           },
           {
@@ -946,7 +1222,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2025-10-31T02:16:00.000Z",
+            "updatedAt": "2026-11-20T05:00:37.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": false,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -974,7 +1262,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2026-03-13T02:21:33.000Z",
+            "updatedAt": "2026-11-20T10:26:24.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": false,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": false,
+              "divineName": "smallCaps",
+              "introductions": true,
+              "verseRanges": true,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -1002,7 +1302,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2024-06-28T21:52:13.000Z",
+            "updatedAt": "2026-11-24T07:09:07.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": true,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": [
               {
                 "id": "105a06b6146d11e7-01",
@@ -1037,7 +1349,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2024-06-28T21:52:43.000Z",
+            "updatedAt": "2026-11-24T07:09:08.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": true,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": [
               {
                 "id": "105a06b6146d11e7-01",
@@ -1072,7 +1396,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2024-06-28T21:53:12.000Z",
+            "updatedAt": "2026-11-24T07:09:27.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": true,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": [
               {
                 "id": "105a06b6146d11e7-01",
@@ -1107,7 +1443,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2024-06-28T21:53:41.000Z",
+            "updatedAt": "2026-11-24T07:09:37.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": false,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": [
               {
                 "id": "105a06b6146d11e7-01",
@@ -1137,12 +1485,24 @@
             "countries": [
               {
                 "id": "GB",
-                "name": "United Kingdom",
-                "nameLocal": "United Kingdom"
+                "name": "United Kingdom of Great Britain and Northern Ireland",
+                "nameLocal": "United Kingdom of Great Britain and Northern Ireland"
               }
             ],
             "type": "text",
-            "updatedAt": "2024-06-28T19:31:15.000Z",
+            "updatedAt": "2026-11-24T07:07:54.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": true,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -1165,12 +1525,24 @@
             "countries": [
               {
                 "id": "GB",
-                "name": "United Kingdom",
-                "nameLocal": "United Kingdom"
+                "name": "United Kingdom of Great Britain and Northern Ireland",
+                "nameLocal": "United Kingdom of Great Britain and Northern Ireland"
               }
             ],
             "type": "text",
-            "updatedAt": "2024-06-28T19:31:43.000Z",
+            "updatedAt": "2026-11-24T07:07:56.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": true,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -1193,12 +1565,24 @@
             "countries": [
               {
                 "id": "GB",
-                "name": "United Kingdom",
-                "nameLocal": "United Kingdom"
+                "name": "United Kingdom of Great Britain and Northern Ireland",
+                "nameLocal": "United Kingdom of Great Britain and Northern Ireland"
               }
             ],
             "type": "text",
-            "updatedAt": "2024-06-28T19:32:10.000Z",
+            "updatedAt": "2026-11-24T07:08:10.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": true,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -1221,12 +1605,24 @@
             "countries": [
               {
                 "id": "GB",
-                "name": "United Kingdom",
-                "nameLocal": "United Kingdom"
+                "name": "United Kingdom of Great Britain and Northern Ireland",
+                "nameLocal": "United Kingdom of Great Britain and Northern Ireland"
               }
             ],
             "type": "text",
-            "updatedAt": "2024-06-28T19:32:36.000Z",
+            "updatedAt": "2026-11-24T07:08:14.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": false,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -1254,7 +1650,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2026-10-31T02:20:09.000Z",
+            "updatedAt": "2026-11-24T07:04:49.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": true,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -1282,7 +1690,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2026-10-31T02:21:36.000Z",
+            "updatedAt": "2026-11-24T07:04:56.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": false,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -1310,7 +1730,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2026-10-31T02:22:47.000Z",
+            "updatedAt": "2026-11-24T07:05:01.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": true,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -1344,6 +1776,18 @@
             ],
             "type": "text",
             "updatedAt": "2024-06-28T16:05:13.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": true,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -1376,7 +1820,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2026-10-30T02:19:41.000Z",
+            "updatedAt": "2026-11-24T07:02:19.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": true,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": true,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -1409,7 +1865,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2026-10-30T02:21:08.000Z",
+            "updatedAt": "2026-11-24T07:02:27.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": false,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -1437,7 +1905,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2026-10-31T02:27:31.000Z",
+            "updatedAt": "2026-11-25T07:08:27.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": false,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           },
           {
@@ -1535,7 +2015,19 @@
               }
             ],
             "type": "text",
-            "updatedAt": "2026-10-31T02:15:15.000Z",
+            "updatedAt": "2026-11-25T07:02:25.000Z",
+            "features": {
+              "footnotes": true,
+              "crossReferences": true,
+              "sectionHeadings": false,
+              "poetry": true,
+              "wordsOfJesus": true,
+              "divineName": "none",
+              "introductions": true,
+              "verseRanges": false,
+              "verseSegments": false,
+              "mappedVerses": true
+            },
             "audioBibles": []
           }
         ]
@@ -1694,7 +2186,19 @@
             }
           ],
           "type": "text",
-          "updatedAt": "2025-10-01T02:35:46.000Z",
+          "updatedAt": "2026-11-20T11:29:32.000Z",
+          "features": {
+            "footnotes": true,
+            "crossReferences": false,
+            "sectionHeadings": true,
+            "poetry": true,
+            "wordsOfJesus": false,
+            "divineName": "none",
+            "introductions": true,
+            "verseRanges": false,
+            "verseSegments": false,
+            "mappedVerses": true
+          },
           "copyright": "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God's Word has been dedicated to the public domain",
           "info": "<p>https://berean.bible/</p>",
           "audioBibles": []
@@ -2950,7 +3454,7 @@
               "bibleId": "bba9f40183526463-01",
               "chapterId": "1JN.4",
               "reference": "1 John 4:19",
-              "text": "We love  because He first loved us."
+              "text": "We love because He first loved us."
             }
           ]
         },
@@ -4407,7 +4911,12 @@
               }
             ],
             "type": "audio",
-            "updatedAt": "2026-05-29T02:47:04.000Z"
+            "updatedAt": "2026-11-19T18:20:09.000Z",
+            "features": {
+              "timecodes": false,
+              "sections": false,
+              "recordingStyle": "non-drama"
+            }
           },
           {
             "id": "105a06b6146d11e7-01",
@@ -4434,7 +4943,36 @@
               }
             ],
             "type": "audio",
-            "updatedAt": "2024-07-01T22:16:16.000Z"
+            "updatedAt": "2024-07-01T22:16:16.000Z",
+            "features": {}
+          },
+          {
+            "id": "4402fb0c29fb11e5-01",
+            "dblId": "4402fb0c29fb11e5",
+            "relatedDbl": "61fd76eafa1577c2",
+            "name": "Good News Translation (US Version)",
+            "nameLocal": "Good News Translation (US Version)",
+            "abbreviation": "GNTD",
+            "abbreviationLocal": "GNTD",
+            "description": null,
+            "descriptionLocal": null,
+            "language": {
+              "id": "eng",
+              "name": "English",
+              "nameLocal": "English",
+              "script": "Latin",
+              "scriptDirection": "LTR"
+            },
+            "countries": [
+              {
+                "id": "US",
+                "name": "United States",
+                "nameLocal": "United States"
+              }
+            ],
+            "type": "audio",
+            "updatedAt": "2024-07-01T22:01:29.000Z",
+            "features": {}
           }
         ]
       }
@@ -4467,7 +5005,12 @@
             }
           ],
           "type": "audio",
-          "updatedAt": "2026-05-29T02:47:04.000Z",
+          "updatedAt": "2026-11-19T18:20:09.000Z",
+          "features": {
+            "timecodes": false,
+            "sections": false,
+            "recordingStyle": "non-drama"
+          },
           "copyright": "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God&#39;s Word has been dedicated to the public domain. The Holy Bible, Berean Standard Audio Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, the Berean Bible Translation Committee, and Barry Hays. This audio narration of God&#39;s Word has been dedicated to the public domain.",
           "info": "<p><a href=\"https://listentogodsword.org/\">https://listentogodsword.org/</a></p>"
         }
@@ -5667,7 +6210,7 @@
       "status": 200,
       "body": {
         "data": {
-          "expiresAt": "1793517535",
+          "expiresAt": "1796110071",
           "resourceUrl": "https://invalid.example.com/aadc8a2f4bdb467b-01/release/audio_1/p_01-book-gen/GEN_001.mp3",
           "id": "GEN.1",
           "bibleId": "aadc8a2f4bdb467b-01",
