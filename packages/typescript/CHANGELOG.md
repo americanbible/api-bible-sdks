@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   them. Call it as `getChapter(audioBibleId, chapterId, params?, signal?)`; the
   existing `getChapter(audioBibleId, chapterId, signal)` form still works.
 - `Timecode` type export for the entries of `AudioChapter.timecodes`.
+- `cache` option on `createBibleClient` (new `ResponseCache` type) for response
+  caching. Successful, validated response bodies are stored under the full request
+  URL, and a repeat of the same call is answered from the store without a request.
+  It accepts a `Map<string, string>`, a TTL/LRU cache, or an async adapter (e.g.
+  Redis). Store errors fall back to the network. Without `cache`, nothing changes.
 
 ### Fixed
 

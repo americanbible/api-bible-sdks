@@ -1,4 +1,10 @@
-import { Fetcher, type RetryConfig, type ResponseObserver, type RetryObserver } from './http/fetcher.js';
+import {
+  Fetcher,
+  type ResponseCache,
+  type RetryConfig,
+  type ResponseObserver,
+  type RetryObserver,
+} from './http/fetcher.js';
 import { InvalidInputError } from './http/errors.js';
 import { AudioBiblesResource } from './resources/audio-bibles.js';
 import { BiblesResource } from './resources/bibles.js';
@@ -58,6 +64,15 @@ export interface BibleClientConfig {
    * See {@link RetryObserver}.
    */
   onRetry?: RetryObserver;
+  /**
+   * Store for successful response bodies, keyed by the full request URL. A
+   * cache hit is validated like a network response and skips the request (and
+   * its retries and observers). Anything with `get(key)` / `set(key, value)`
+   * works — a `Map<string, string>`, a TTL/LRU cache, or an async adapter over
+   * Redis. Store errors are swallowed and fall back to the network. Default:
+   * no caching. See {@link ResponseCache}.
+   */
+  cache?: ResponseCache;
   /**
    * Extra headers sent on every request — useful for distributed tracing
    * (X-Request-ID, X-Correlation-ID, …) or for overriding the default
@@ -148,6 +163,7 @@ export function createBibleClient(config: BibleClientConfig): BibleClient {
     maxResponseBytes: config.maxResponseBytes,
     onResponse: config.onResponse,
     onRetry: config.onRetry,
+    cache: config.cache,
   });
 
   return {

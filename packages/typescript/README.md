@@ -119,6 +119,7 @@ console.log(chapter.content);
 | `fetch`            | `typeof globalThis.fetch` | `globalThis.fetch`          | Custom fetch implementation.                                                                                 |
 | `onResponse`       | `ResponseObserver`        | —                           | Observability hook fired per HTTP response received (each attempt, including error statuses). Carries `status`, `headers`, `attempt`, `url`, and `durationMs` (per-attempt latency). See [Observability](#observability). |
 | `onRetry`          | `RetryObserver`           | —                           | Observability hook fired on each retryable failure — including timeouts and network errors, which carry no HTTP response and so are invisible to `onResponse`. Carries `durationMs` for the failed attempt. |
+| `cache`            | `ResponseCache`           | —                           | Store for successful response bodies, keyed by request URL. A hit skips the request. See [Caching responses](#caching-responses). |
 
 ### `RetryConfig`
 
@@ -571,6 +572,49 @@ const client = createBibleClient({
   },
 });
 ```
+
+### Caching responses
+
+Pass a `cache` and every successful response body is stored under its full request URL (query string included); a repeat of the same call is answered from the store without a request. Anything with `get(key)` and `set(key, value)` works: a `Map<string, string>`, a TTL/LRU cache, or an async adapter over Redis.
+
+```typescript
+import { TTLCache } from "@isaacs/ttlcache";
+import { createBibleClient } from "@americanbible/api-bible-sdk";
+
+const store = new TTLCache<string, string>({ ttl: 24 * 60 * 60 * 1000, max: 1000 });
+
+const client = createBibleClient({
+  apiKey: process.env.BIBLE_API_KEY!,
+  cache: {
+    get: (key) => store.get(key),
+    // Audio chapter responses carry a short-lived presigned resourceUrl.
+    set: (key, body) => {
+      if (!key.includes("/audio-bibles/")) store.set(key, body);
+    },
+  },
+});
+```
+
+An async store needs only a thin adapter:
+
+```typescript
+const client = createBibleClient({
+  apiKey: process.env.BIBLE_API_KEY!,
+  cache: {
+    get: (key) => redis.get(`api-bible:${key}`),
+    set: (key, body) => redis.set(`api-bible:${key}`, body, { EX: 24 * 60 * 60 }),
+  },
+});
+```
+
+How it behaves:
+
+- Only `2xx` JSON bodies that pass schema validation are stored. Errors, redirects, and malformed payloads never are.
+- A hit is parsed and validated like a network response, and returns the stored body as-is, `meta` included. It sends no request, so there are no retries and `onResponse` / `onRetry` do not fire.
+- A stored body that no longer parses or validates (for example, one written by an older SDK version) counts as a miss and is replaced.
+- `get` can return a value or a promise; `undefined` or `null` is a miss. `set` is not awaited. If either throws or rejects, the SDK ignores it and uses the network, so a cache outage never fails a request.
+- The `api-key` is not part of the key. If one store is shared by clients with different API keys, prefix the keys yourself.
+- Expiry and size limits belong to your store. api.bible's terms limit how much Scripture you may cache and for how long, so read the [Terms & Conditions](https://api.bible/terms-and-conditions) before you choose a TTL.
 
 ### Paginating search results
 

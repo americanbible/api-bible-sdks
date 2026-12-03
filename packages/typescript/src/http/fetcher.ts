@@ -110,6 +110,41 @@ export interface RetryMeta {
  */
 export type RetryObserver = (meta: RetryMeta) => void;
 
+/**
+ * A pluggable store for successful response bodies, so repeated identical
+ * requests can be answered without a network call. The shape is deliberately
+ * the subset of `Map<string, string>` the SDK needs, so a plain `Map`, an LRU /
+ * TTL cache, or a small adapter over Redis or another key/value store all fit.
+ *
+ * - **Key** — the fully-qualified request URL, query string included (e.g.
+ *   `https://rest.api.bible/v1/bibles?language=eng`). Every api.bible call is a
+ *   `GET`, so the URL identifies the response. The `api-key` is sent as a header
+ *   and is *not* part of the key: if one cache is shared by clients using
+ *   different API keys, prefix the keys in your adapter.
+ * - **Value** — the raw JSON response body. Only `2xx` JSON bodies that passed
+ *   schema validation are stored; errors, redirects, and malformed payloads
+ *   never are.
+ * - **Hit** — the stored body is parsed and validated exactly like a network
+ *   response, and the request is not sent: no retries, and `onResponse` /
+ *   `onRetry` do not fire. A stored body that no longer parses or validates
+ *   (e.g. written by an older SDK version) is treated as a miss and replaced.
+ * - **Failures** — `get` may return a value or a promise of one; `undefined` or
+ *   `null` is a miss. `set` is not awaited. An error thrown or rejected by
+ *   either is swallowed, so a cache outage degrades to uncached requests
+ *   rather than failing them.
+ *
+ * Expiry and size limits are the store's job. Mind api.bible's caching terms
+ * (see the package README), and that audio chapter responses carry a
+ * short-lived presigned `resourceUrl` — skip `/audio-bibles/` keys in `set` if
+ * your cache is long-lived.
+ */
+export interface ResponseCache {
+  /** Return the stored body for `key`, or `undefined` / `null` on a miss. */
+  get(key: string): string | undefined | null | Promise<string | undefined | null>;
+  /** Store `value` (a raw JSON body) under `key`. The return value is ignored. */
+  set(key: string, value: string): unknown;
+}
+
 export interface FetcherConfig {
   baseUrl: string;
   apiKey: string;
@@ -118,6 +153,8 @@ export interface FetcherConfig {
   retry?: RetryConfig;
   onResponse?: ResponseObserver;
   onRetry?: RetryObserver;
+  /** Optional store for successful response bodies. See {@link ResponseCache}. */
+  cache?: ResponseCache;
   // Extra headers sent on every request — useful for distributed tracing
   // (X-Request-ID, X-Correlation-ID, …) or for overriding the default
   // User-Agent. The `api-key` header is always re-applied last so callers
@@ -321,6 +358,7 @@ export class Fetcher {
   private readonly maxResponseBytes: number;
   private readonly onResponse?: ResponseObserver;
   private readonly onRetry?: RetryObserver;
+  private readonly cache?: ResponseCache;
   private readonly retryConfig: Required<RetryConfig>;
   // Precomputed at construction so we don't rebuild it per request. Stored as
   // a `Headers` instance — not a plain object — because HTTP header names are
@@ -345,6 +383,7 @@ export class Fetcher {
     if (this.maxResponseBytes < 1) throw new InvalidInputError('maxResponseBytes must be >= 1');
     this.onResponse = config.onResponse;
     this.onRetry = config.onRetry;
+    this.cache = config.cache;
 
     const h = new Headers();
     h.set('User-Agent', DEFAULT_USER_AGENT);
@@ -401,6 +440,49 @@ export class Fetcher {
   // retry budget (maxElapsedMs). A `null` deadline means the budget is disabled.
   private exceedsBudget(deadline: number | null, delay: number): boolean {
     return deadline !== null && performance.now() + delay > deadline;
+  }
+
+  // A cache lookup that throws or rejects is a miss: the store is an
+  // optimization, so its outage must not fail a request the network can serve.
+  private async readCache(key: string): Promise<string | undefined> {
+    try {
+      const value = await this.cache!.get(key);
+      return typeof value === 'string' ? value : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
+  // Fire-and-forget: the caller already has its response, so a slow or failing
+  // store must neither delay nor fail it. A rejected promise is caught here so
+  // it never surfaces as an unhandled rejection.
+  private writeCache(key: string, value: string): void {
+    try {
+      const result = this.cache!.set(key, value);
+      if (result && typeof (result as PromiseLike<unknown>).then === 'function') {
+        (result as PromiseLike<unknown>).then(undefined, () => {});
+      }
+    } catch {
+      // The store owns its own failures.
+    }
+  }
+
+  private parseBody<T>(body: string, schema: z.ZodType<T>): T {
+    let json: unknown;
+    try {
+      json = JSON.parse(body);
+    } catch (err) {
+      throw new ValidationError('Response is not valid JSON', [], err);
+    }
+
+    try {
+      return schema.parse(json);
+    } catch (err) {
+      if (err instanceof ZodError) {
+        throw new ValidationError('Response validation failed', err.issues);
+      }
+      throw err;
+    }
   }
 
   private tooLargeError(statusCode: number, observedBytes: number): ApiError {
@@ -548,6 +630,24 @@ export class Fetcher {
       }
     }
 
+    if (this.cache) {
+      // An aborted call rejects with the caller's reason whether or not the
+      // response is cached — checked on both sides of the (possibly async)
+      // lookup, as executeRequest does before sending.
+      if (signal?.aborted) throw toAbortError(signal.reason);
+      const cached = await this.readCache(url.toString());
+      if (signal?.aborted) throw toAbortError(signal.reason);
+      if (cached !== undefined) {
+        try {
+          return this.parseBody(cached, schema);
+        } catch {
+          // A stored body that no longer parses or validates (corrupted, or
+          // written by an older SDK version) is a miss; the fresh response
+          // below replaces it.
+        }
+      }
+    }
+
     // Total-time budget for the whole call (across all attempts). Computed once
     // up front; each retry checks it before sleeping. null = budget disabled.
     const deadline =
@@ -672,21 +772,11 @@ export class Fetcher {
         );
       }
 
-      let json: unknown;
-      try {
-        json = JSON.parse(body);
-      } catch (err) {
-        throw new ValidationError('Response is not valid JSON', [], err);
-      }
-
-      try {
-        return schema.parse(json);
-      } catch (err) {
-        if (err instanceof ZodError) {
-          throw new ValidationError('Response validation failed', err.issues);
-        }
-        throw err;
-      }
+      const result = this.parseBody(body, schema);
+      // Stored only once the body has validated, so the cache never holds a
+      // payload that would fail on the way back out.
+      if (this.cache) this.writeCache(url.toString(), body);
+      return result;
     }
   }
 }
