@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { createBibleClient } from '../src/client.js';
 import { InvalidInputError } from '../src/http/errors.js';
 
@@ -78,6 +78,42 @@ describe('createBibleClient', () => {
       expect(() =>
         createBibleClient({ apiKey: 'k', baseUrl: 'not a url' }),
       ).toThrow(InvalidInputError);
+    });
+  });
+
+  describe('cache', () => {
+    const BOOKS = {
+      data: [{ id: 'GEN', bibleId: 'b1', abbreviation: 'Gen', name: 'Genesis', nameLong: 'The Book of Genesis' }],
+    };
+
+    function jsonResponse(body: unknown): Response {
+      return new Response(JSON.stringify(body), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      });
+    }
+
+    it('serves a repeated resource call from the configured cache', async () => {
+      const cache = new Map<string, string>();
+      const fetchFn = vi.fn(() => Promise.resolve(jsonResponse(BOOKS)));
+      const client = createBibleClient({ apiKey: 'k', fetch: fetchFn, cache });
+
+      const first = await client.books.list('b1', { includeChapters: true });
+      const second = await client.books.list('b1', { includeChapters: true });
+
+      expect(second).toEqual(first);
+      expect(fetchFn).toHaveBeenCalledTimes(1);
+      expect([...cache.keys()]).toEqual(['https://rest.api.bible/v1/bibles/b1/books?include-chapters=true']);
+    });
+
+    it('sends every call when no cache is configured', async () => {
+      const fetchFn = vi.fn(() => Promise.resolve(jsonResponse(BOOKS)));
+      const client = createBibleClient({ apiKey: 'k', fetch: fetchFn });
+
+      await client.books.list('b1');
+      await client.books.list('b1');
+
+      expect(fetchFn).toHaveBeenCalledTimes(2);
     });
   });
 });

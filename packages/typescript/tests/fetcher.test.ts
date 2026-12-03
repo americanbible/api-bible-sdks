@@ -1,5 +1,12 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
-import { Fetcher, DEFAULT_USER_AGENT, nextRetryDelay, type RetryMeta } from '../src/http/fetcher.js';
+import {
+  Fetcher,
+  DEFAULT_USER_AGENT,
+  nextRetryDelay,
+  type FetcherConfig,
+  type ResponseCache,
+  type RetryMeta,
+} from '../src/http/fetcher.js';
 import { SDK_VERSION } from '../src/version.js';
 import {
   ApiError,
@@ -1092,6 +1099,204 @@ describe('Fetcher', () => {
       const result = await fetcher.get('/test', TestSchema);
       expect(result.data.id).toBe('abc');
       expect(fetchFn).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  describe('response cache', () => {
+    const URL_KEY = 'https://rest.api.bible/v1/test?language=eng';
+
+    function makeCachingFetcher(
+      fetchFn: ReturnType<typeof vi.fn>,
+      cache: ResponseCache,
+      extra: Partial<FetcherConfig> = {},
+    ): Fetcher {
+      return new Fetcher({
+        baseUrl: 'https://rest.api.bible/v1',
+        apiKey: 'test-key',
+        fetch: fetchFn as unknown as typeof fetch,
+        retry: { maxAttempts: 3, baseDelayMs: 0, maxDelayMs: 0, jitter: () => 0 },
+        cache,
+        ...extra,
+      });
+    }
+
+    it('stores a validated 2xx body under the full request URL and serves the repeat from the cache', async () => {
+      const cache = new Map<string, string>();
+      const fetchFn = vi.fn().mockResolvedValue(mockResponse(200, SUCCESS_BODY));
+      const fetcher = makeCachingFetcher(fetchFn, cache);
+
+      const first = await fetcher.get('/test', TestSchema, { language: 'eng' });
+      const second = await fetcher.get('/test', TestSchema, { language: 'eng' });
+
+      expect(first).toEqual(SUCCESS_BODY);
+      expect(second).toEqual(SUCCESS_BODY);
+      expect(fetchFn).toHaveBeenCalledTimes(1);
+      expect([...cache.keys()]).toEqual([URL_KEY]);
+      expect(JSON.parse(cache.get(URL_KEY)!)).toEqual(SUCCESS_BODY);
+    });
+
+    it('keys on the query string, so different params are separate entries', async () => {
+      const cache = new Map<string, string>();
+      const fetchFn = vi.fn().mockImplementation(() => Promise.resolve(mockResponse(200, SUCCESS_BODY)));
+      const fetcher = makeCachingFetcher(fetchFn, cache);
+
+      await fetcher.get('/test', TestSchema, { language: 'eng' });
+      await fetcher.get('/test', TestSchema, { language: 'spa' });
+
+      expect(fetchFn).toHaveBeenCalledTimes(2);
+      expect(cache.size).toBe(2);
+    });
+
+    it('does not send the api-key as part of the key', async () => {
+      const cache = new Map<string, string>();
+      const fetchFn = vi.fn().mockResolvedValue(mockResponse(200, SUCCESS_BODY));
+      await makeCachingFetcher(fetchFn, cache).get('/test', TestSchema);
+      expect([...cache.keys()].join()).not.toContain('test-key');
+    });
+
+    it('awaits an async get (e.g. a Redis adapter) and treats null as a miss', async () => {
+      const store = new Map<string, string>();
+      const cache: ResponseCache = {
+        get: vi.fn(async (k: string) => store.get(k) ?? null),
+        set: vi.fn(async (k: string, v: string) => {
+          store.set(k, v);
+        }),
+      };
+      const fetchFn = vi.fn().mockResolvedValue(mockResponse(200, SUCCESS_BODY));
+      const fetcher = makeCachingFetcher(fetchFn, cache);
+
+      await fetcher.get('/test', TestSchema);
+      await expect(fetcher.get('/test', TestSchema)).resolves.toEqual(SUCCESS_BODY);
+
+      expect(fetchFn).toHaveBeenCalledTimes(1);
+      expect(cache.get).toHaveBeenCalledTimes(2);
+      expect(cache.set).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not fire onResponse or onRetry for a cache hit', async () => {
+      const onResponse = vi.fn();
+      const onRetry = vi.fn();
+      const cache = new Map([['https://rest.api.bible/v1/test', JSON.stringify(SUCCESS_BODY)]]);
+      const fetchFn = vi.fn();
+
+      await expect(
+        makeCachingFetcher(fetchFn, cache, { onResponse, onRetry }).get('/test', TestSchema),
+      ).resolves.toEqual(SUCCESS_BODY);
+
+      expect(fetchFn).not.toHaveBeenCalled();
+      expect(onResponse).not.toHaveBeenCalled();
+      expect(onRetry).not.toHaveBeenCalled();
+    });
+
+    it('never stores error responses', async () => {
+      const cache = new Map<string, string>();
+      const fetchFn = vi.fn().mockResolvedValue(mockResponse(404, { message: 'not found' }));
+
+      await expect(makeCachingFetcher(fetchFn, cache).get('/test', TestSchema)).rejects.toBeInstanceOf(
+        NotFoundError,
+      );
+      expect(cache.size).toBe(0);
+    });
+
+    it('stores only the final successful attempt after a retried 5xx', async () => {
+      const set = vi.fn();
+      const fetchFn = vi.fn()
+        .mockResolvedValueOnce(mockResponse(503, {}))
+        .mockResolvedValue(mockResponse(200, SUCCESS_BODY));
+
+      await makeCachingFetcher(fetchFn, { get: () => undefined, set }).get('/test', TestSchema);
+
+      expect(fetchFn).toHaveBeenCalledTimes(2);
+      expect(set).toHaveBeenCalledTimes(1);
+      expect(JSON.parse(set.mock.calls[0]![1] as string)).toEqual(SUCCESS_BODY);
+    });
+
+    it('never stores a 2xx body that fails schema validation', async () => {
+      const cache = new Map<string, string>();
+      const fetchFn = vi.fn().mockResolvedValue(mockResponse(200, { data: { id: 42 } }));
+
+      await expect(makeCachingFetcher(fetchFn, cache).get('/test', TestSchema)).rejects.toBeInstanceOf(
+        ValidationError,
+      );
+      expect(cache.size).toBe(0);
+    });
+
+    it.each([
+      ['is not JSON', '<html>oops</html>'],
+      ['fails the schema', JSON.stringify({ data: { id: 42 } })],
+    ])('treats a stored body that %s as a miss and replaces it', async (_label, stale) => {
+      const cache = new Map([['https://rest.api.bible/v1/test', stale]]);
+      const fetchFn = vi.fn().mockResolvedValue(mockResponse(200, SUCCESS_BODY));
+
+      await expect(makeCachingFetcher(fetchFn, cache).get('/test', TestSchema)).resolves.toEqual(SUCCESS_BODY);
+
+      expect(fetchFn).toHaveBeenCalledTimes(1);
+      expect(JSON.parse(cache.get('https://rest.api.bible/v1/test')!)).toEqual(SUCCESS_BODY);
+    });
+
+    it.each([
+      ['throws', () => { throw new Error('cache down'); }],
+      ['rejects', () => Promise.reject(new Error('cache down'))],
+    ])('falls back to the network when get %s', async (_label, get) => {
+      const fetchFn = vi.fn().mockResolvedValue(mockResponse(200, SUCCESS_BODY));
+      await expect(
+        makeCachingFetcher(fetchFn, { get, set: () => {} }).get('/test', TestSchema),
+      ).resolves.toEqual(SUCCESS_BODY);
+      expect(fetchFn).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+      ['throws', () => { throw new Error('cache down'); }],
+      ['rejects', () => Promise.reject(new Error('cache down'))],
+    ])('still returns the response when set %s', async (_label, set) => {
+      const unhandled = vi.fn();
+      process.on('unhandledRejection', unhandled);
+      try {
+        const fetchFn = vi.fn().mockResolvedValue(mockResponse(200, SUCCESS_BODY));
+        await expect(
+          makeCachingFetcher(fetchFn, { get: () => undefined, set }).get('/test', TestSchema),
+        ).resolves.toEqual(SUCCESS_BODY);
+        // Let a dangling rejection, if any, reach the process handler.
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(unhandled).not.toHaveBeenCalled();
+      } finally {
+        process.off('unhandledRejection', unhandled);
+      }
+    });
+
+    it('does not wait for an async set to settle', async () => {
+      const fetchFn = vi.fn().mockResolvedValue(mockResponse(200, SUCCESS_BODY));
+      const neverSettles = new Promise<void>(() => {});
+      await expect(
+        makeCachingFetcher(fetchFn, { get: () => undefined, set: () => neverSettles }).get('/test', TestSchema),
+      ).resolves.toEqual(SUCCESS_BODY);
+    });
+
+    it('rejects an already-aborted call even when the response is cached', async () => {
+      const get = vi.fn(() => JSON.stringify(SUCCESS_BODY));
+      const controller = new AbortController();
+      const reason = new Error('caller gave up');
+      controller.abort(reason);
+
+      await expect(
+        makeCachingFetcher(vi.fn(), { get, set: () => {} }).get('/test', TestSchema, undefined, controller.signal),
+      ).rejects.toBe(reason);
+      expect(get).not.toHaveBeenCalled();
+    });
+
+    it('rejects when the caller aborts during an async lookup', async () => {
+      const controller = new AbortController();
+      const reason = new Error('caller gave up');
+      const fetchFn = vi.fn();
+      const get = vi.fn(async () => {
+        controller.abort(reason);
+        return JSON.stringify(SUCCESS_BODY);
+      });
+
+      await expect(
+        makeCachingFetcher(fetchFn, { get, set: () => {} }).get('/test', TestSchema, undefined, controller.signal),
+      ).rejects.toBe(reason);
+      expect(fetchFn).not.toHaveBeenCalled();
     });
   });
 

@@ -27,6 +27,7 @@ export {
 } from './http/errors.js';
 export {
   type RetryConfig,
+  type ResponseCache,
   type ResponseMeta,
   type ResponseObserver,
   type RetryMeta,
