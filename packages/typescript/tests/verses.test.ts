@@ -1,6 +1,7 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, expectTypeOf, vi } from "vitest";
 import { createBibleClient } from "../src/client.js";
-import { NotFoundError } from "../src/http/errors.js";
+import { NotFoundError, ValidationError } from "../src/http/errors.js";
+import type { Verse } from "../src/schemas/verse.schema.js";
 
 const BIBLE_ID = "bba9f40183526463-01";
 const CHAPTER_ID = "GEN.1";
@@ -108,9 +109,8 @@ describe("VersesResource", () => {
     });
 
     // At the edges of a Bible the API sends an empty nav object rather than
-    // omitting the key, so the inner schema still runs and every field in it
-    // has to be optional. Both cases are reachable: GEN.intro.0 is the first
-    // verse and REV.22.21 the last.
+    // omitting the key. `{}` is truthy, so the SDK reads it as absent. Both
+    // cases are reachable: GEN.intro.0 is the first verse and REV.22.21 the last.
     it("parses the last verse of a Bible, whose next is an empty object", async () => {
       const lastVerse = { ...mockVerse, id: "REV.22.21", next: {} };
       const fetchFn = vi
@@ -120,8 +120,7 @@ describe("VersesResource", () => {
         fetchFn as unknown as typeof fetch,
       ).verses.get(BIBLE_ID, "REV.22.21");
 
-      expect(data.next).toEqual({});
-      expect(data.next?.id).toBeUndefined();
+      expect(data.next).toBeUndefined();
       expect(data.previous?.id).toBe("intro.GEN");
     });
 
@@ -134,9 +133,40 @@ describe("VersesResource", () => {
         fetchFn as unknown as typeof fetch,
       ).verses.get(BIBLE_ID, "GEN.intro.0");
 
-      expect(data.previous).toEqual({});
-      expect(data.previous?.id).toBeUndefined();
+      expect(data.previous).toBeUndefined();
       expect(data.next?.id).toBe("GEN.1.2");
+    });
+
+    it("parses a verse whose next and previous keys are missing", async () => {
+      const { next: _next, previous: _previous, ...noNav } = mockVerse;
+      const fetchFn = vi
+        .fn()
+        .mockResolvedValue(mockResponse(200, { data: noNav, meta: {} }));
+      const { data } = await makeClient(
+        fetchFn as unknown as typeof fetch,
+      ).verses.get(BIBLE_ID, VERSE_ID);
+
+      expect(data).not.toHaveProperty("next");
+      expect(data).not.toHaveProperty("previous");
+    });
+
+    it("rejects a non-empty nav pointer that has no id", async () => {
+      const badNav = { ...mockVerse, next: { number: "2" } };
+      const fetchFn = vi
+        .fn()
+        .mockResolvedValue(mockResponse(200, { data: badNav, meta: {} }));
+
+      await expect(
+        makeClient(fetchFn as unknown as typeof fetch).verses.get(
+          BIBLE_ID,
+          VERSE_ID,
+        ),
+      ).rejects.toThrow(ValidationError);
+    });
+
+    it("types the id of a present nav pointer as a string", () => {
+      expectTypeOf<NonNullable<Verse["next"]>["id"]>().toEqualTypeOf<string>();
+      expectTypeOf<{ id: string }>().toExtend<NonNullable<Verse["previous"]>>();
     });
 
     it("calls the correct URL path", async () => {

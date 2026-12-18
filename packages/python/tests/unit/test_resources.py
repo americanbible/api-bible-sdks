@@ -140,31 +140,42 @@ def test_search_sends_query_and_parses_results(make_client) -> None:
 # these against recorded live payloads; these keep them covered without a key.
 
 
-def test_verse_nav_accepts_empty_pointer_at_bible_boundary(make_client) -> None:
-    # At the first and last verse the API sends `next: {}` / `previous: {}`
-    # rather than omitting the key. A required `id` made this raise.
+@pytest.mark.parametrize(
+    ("nav", "next_id", "previous_id"),
+    [
+        ({"next": {}, "previous": {"id": "GEN.1.1", "number": "1"}}, None, "GEN.1.1"),
+        ({"next": {"id": "GEN.1.3", "number": "3"}, "previous": {}}, "GEN.1.3", None),
+        ({"next": {"id": "GEN.1.3"}, "previous": {"id": "GEN.1.1"}}, "GEN.1.3", "GEN.1.1"),
+        ({}, None, None),
+    ],
+    ids=["last-verse", "first-verse", "middle-verse", "keys-missing"],
+)
+def test_verse_nav_reads_empty_pointer_as_none(make_client, nav, next_id, previous_id) -> None:
+    # At the first and last verse the API sends `previous: {}` / `next: {}`
+    # rather than omitting the key. An empty model would be truthy.
     def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(
             200,
             json={
                 "data": {
-                    "id": "REV.22.21",
+                    "id": "GEN.1.2",
                     "bibleId": "bba9f40183526463-01",
-                    "bookId": "REV",
-                    "chapterId": "REV.22",
-                    "next": {},
-                    "previous": {"id": "REV.22.20", "number": "20"},
+                    "bookId": "GEN",
+                    "chapterId": "GEN.1",
+                    **nav,
                 }
             },
         )
 
     with make_client(handler) as client:
-        verse = client.verses.get("bba9f40183526463-01", "REV.22.21")
+        verse = client.verses.get("bba9f40183526463-01", "GEN.1.2")
 
-    assert verse.next is not None
-    assert verse.next.id is None
-    assert verse.previous is not None
-    assert verse.previous.id == "REV.22.20"
+    assert (verse.next.id if verse.next else None) == next_id
+    assert (verse.previous.id if verse.previous else None) == previous_id
+    if next_id is None:
+        assert verse.next is None
+    if previous_id is None:
+        assert verse.previous is None
 
 
 def test_reference_search_parses_without_paging_scalars(make_client) -> None:
