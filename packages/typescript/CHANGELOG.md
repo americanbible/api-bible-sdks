@@ -16,10 +16,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   existing `getChapter(audioBibleId, chapterId, signal)` form still works.
 - `Timecode` type export for the entries of `AudioChapter.timecodes`.
 
+### Changed
+
+- The `id` of a `Verse.next` / `Verse.previous` pointer is typed `string` again
+  instead of `string | undefined`, so `if (verse.next) { f(verse.next.id) }`
+  needs no second check.
+
 ### Fixed
 
 - README and doc comments no longer say timecodes are "not a request option".
   They are returned only when requested and api.bible has them for the chapter.
+- `verses.get` now leaves `next` / `previous` `undefined` at the last and first
+  verse of a Bible. api.bible sends `{}` there, which is truthy, so
+  `if (verse.next)` passed and a link built from `verse.next.id` pointed at
+  `undefined`. Code that checks `verse.next?.id` is unaffected.
 
 ## [2.0.2] - 2026-11-06
 

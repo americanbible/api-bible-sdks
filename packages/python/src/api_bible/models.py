@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Generic, TypeVar
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 __all__ = [
     "ApiResponse",
@@ -89,18 +89,29 @@ class Country(_Model):
 
 
 class _Nav(_Model):
-    """A next/previous navigation pointer.
+    """A next/previous navigation pointer."""
 
-    ``id`` is optional because at the first and last verse of a Bible the API
-    sends ``next: {}`` / ``previous: {}`` rather than omitting the key, and a
-    required ``id`` made ``verses.get`` raise there. Chapters and sections omit
-    the key instead, so they were never affected — but this model is shared with
-    them, and an empty pointer is harmless to accept.
-    """
-
-    id: str | None = None
+    id: str
     number: str | None = None
     book_id: str | None = Field(default=None, alias="bookId")
+
+
+class _Navigable(_Model):
+    """Adds ``next`` / ``previous``, each ``None`` when there is nowhere to go.
+
+    At the first and last verse of a Bible the API sends ``previous: {}`` /
+    ``next: {}`` rather than omitting the key. A model instance is always truthy,
+    so an empty pointer is read as ``None`` to keep ``if verse.next:`` honest.
+    Chapters and sections omit the key at their boundaries.
+    """
+
+    next: _Nav | None = None
+    previous: _Nav | None = None
+
+    @field_validator("next", "previous", mode="before")
+    @classmethod
+    def _empty_nav_is_none(cls, value: object) -> object:
+        return None if value == {} else value
 
 
 class Bible(_Model):
@@ -139,13 +150,11 @@ class ChapterSummary(_Model):
     position: int | None = None
 
 
-class Chapter(ChapterSummary):
+class Chapter(_Navigable, ChapterSummary):
     reference: str | None = None
     verse_count: int | None = Field(default=None, alias="verseCount")
     content: ContentField | None = None
     copyright: str | None = None
-    next: _Nav | None = None
-    previous: _Nav | None = None
 
 
 class VerseSummary(_Model):
@@ -157,12 +166,10 @@ class VerseSummary(_Model):
     reference: str | None = None
 
 
-class Verse(VerseSummary):
+class Verse(_Navigable, VerseSummary):
     content: ContentField | None = None
     verse_count: int | None = Field(default=None, alias="verseCount")
     copyright: str | None = None
-    next: _Nav | None = None
-    previous: _Nav | None = None
 
 
 class Passage(_Model):
@@ -188,12 +195,10 @@ class SectionSummary(_Model):
     last_verse_org_id: str | None = Field(default=None, alias="lastVerseOrgId")
 
 
-class Section(SectionSummary):
+class Section(_Navigable, SectionSummary):
     content: ContentField | None = None
     verse_count: int | None = Field(default=None, alias="verseCount")
     copyright: str | None = None
-    next: _Nav | None = None
-    previous: _Nav | None = None
 
 
 class AudioBibleSummary(_Model):

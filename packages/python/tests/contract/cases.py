@@ -19,7 +19,7 @@ from __future__ import annotations
 from collections.abc import Awaitable, Callable
 from typing import Any
 
-from api_bible import AsyncBibleClient, BibleClient
+from api_bible import AsyncBibleClient, BibleClient, Verse
 
 # The Berean Standard Bible (BSB) — public domain (CC0), stable on api.bible,
 # and the same id used across the README, examples, and both SDKs. Using it for
@@ -40,13 +40,20 @@ def _sections(c: BibleClient) -> None:
         c.sections.get(BSB, for_book[0].id)
 
 
+def _check_boundary_nav(first: Verse, last: Verse) -> None:
+    # The empty pointer must read as absent, and the other side must survive.
+    assert first.previous is None and first.next is not None
+    assert last.next is None and last.previous is not None
+
+
 def _verses_boundary(c: BibleClient) -> None:
     # The edges of the Bible, where the API sends `next: {}` / `previous: {}`
     # instead of omitting the key. GEN.1.1 above never reaches either edge, which
     # is why the required `id` on the nav pointer went unnoticed. Mirrors the
     # TypeScript `verses.get.boundary` case.
-    c.verses.get(BSB, "REV.22.21", content_type="text")
-    c.verses.get(BSB, "GEN.intro.0", content_type="text")
+    last = c.verses.get(BSB, "REV.22.21", content_type="text")
+    first = c.verses.get(BSB, "GEN.intro.0", content_type="text")
+    _check_boundary_nav(first, last)
 
 
 def _audio(c: BibleClient) -> None:
@@ -112,8 +119,9 @@ async def _sections_async(c: AsyncBibleClient) -> None:
 
 
 async def _verses_boundary_async(c: AsyncBibleClient) -> None:
-    await c.verses.get(BSB, "REV.22.21", content_type="text")
-    await c.verses.get(BSB, "GEN.intro.0", content_type="text")
+    last = await c.verses.get(BSB, "REV.22.21", content_type="text")
+    first = await c.verses.get(BSB, "GEN.intro.0", content_type="text")
+    _check_boundary_nav(first, last)
 
 
 async def _audio_async(c: AsyncBibleClient) -> None:

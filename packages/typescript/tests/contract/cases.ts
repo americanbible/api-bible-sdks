@@ -43,8 +43,15 @@ export const CASES: ContractCase[] = [
   // is why the required `id` on the nav pointer went unnoticed until a consumer
   // hit it.
   { name: 'verses.get.boundary', run: async (c) => {
-    await c.verses.get(BSB, 'REV.22.21', { contentType: 'text' });
-    await c.verses.get(BSB, 'GEN.intro.0', { contentType: 'text' });
+    const last = await c.verses.get(BSB, 'REV.22.21', { contentType: 'text' });
+    const first = await c.verses.get(BSB, 'GEN.intro.0', { contentType: 'text' });
+    // The empty pointer must read as absent, and the other side must survive.
+    if (last.data.next !== undefined || !last.data.previous?.id) {
+      throw new Error('REV.22.21 should have a previous verse and no next verse');
+    }
+    if (first.data.previous !== undefined || !first.data.next?.id) {
+      throw new Error('GEN.intro.0 should have a next verse and no previous verse');
+    }
   } },
 
   { name: 'passages.get', run: async (c) => { await c.passages.get(BSB, 'GEN.1.1-GEN.1.3', { contentType: 'text' }); } },

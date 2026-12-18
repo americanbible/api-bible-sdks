@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The `id` of a `next` / `previous` pointer on `Verse`, `Chapter` and `Section` is
+  typed `str` instead of `str | None`, so `if verse.next: f(verse.next.id)` type-checks.
+
+### Fixed
+
+- `verses.get` now returns `None` for `next` / `previous` at the last and first
+  verse of a Bible. api.bible sends `{}` there, which was parsed as an empty but
+  truthy pointer, so `if verse.next:` passed with no verse to go to. Code that
+  reads `verse.next.id` without checking `verse.next` first now raises
+  `AttributeError` at those verses.
+
 ## [1.5.0] - 2026-11-20
 
 ### Added

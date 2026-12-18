@@ -12,23 +12,34 @@ export const VerseSummarySchema = z.object({
   position: z.coerce.number().optional(),
 }).passthrough();
 
-// At the first and last verse of a Bible the API returns an empty object rather
-// than omitting the key — `previous: {}` on GEN.intro.0, `next: {}` on
-// REV.22.21 — so `.optional()` on the parent is not enough and every field here
-// must be optional too. Chapters and sections omit the key at their boundaries
-// instead, which is why their nav schemas differ.
 const VerseNavSchema = z.object({
-  id: z.string().optional(),
+  id: z.string(),
   number: z.string().optional(),
   bookId: z.string().optional(),
 }).passthrough();
+
+// At the first and last verse of a Bible the API returns an empty object rather
+// than omitting the key — `previous: {}` on GEN.intro.0, `next: {}` on
+// REV.22.21. An empty object is truthy, so passing it through would make
+// `if (verse.next)` succeed with no verse to go to. Read it as absent instead,
+// which is how chapters and sections already report their boundaries.
+const isEmptyObject = (value: unknown): boolean =>
+  typeof value === 'object' &&
+  value !== null &&
+  !Array.isArray(value) &&
+  Object.keys(value).length === 0;
+
+const VerseNavFieldSchema = z.preprocess(
+  (value) => (isEmptyObject(value) ? undefined : value),
+  VerseNavSchema.optional(),
+).optional();
 
 export const VerseSchema = VerseSummarySchema.extend({
   content: ContentFieldSchema.optional(),
   verseCount: z.number().optional(),
   copyright: z.string().optional(),
-  next: VerseNavSchema.optional(),
-  previous: VerseNavSchema.optional(),
+  next: VerseNavFieldSchema,
+  previous: VerseNavFieldSchema,
 });
 
 export type VerseSummary = z.infer<typeof VerseSummarySchema>;
