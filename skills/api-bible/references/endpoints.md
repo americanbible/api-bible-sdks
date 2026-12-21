@@ -35,7 +35,8 @@ curl -s -H "api-key: $BIBLE_API_KEY" "https://rest.api.bible/v1/bibles/de4e12af7
 `copyright` and `info` are left out of the plain listing. Get them from `bibles.get` or from
 `includeFullDetails: true`.
 
-`features` (on `list` and `get`) says what a Bible's content contains: `footnotes`,
+`features` (on `list` and `get`, in `@americanbible/api-bible-sdk` 2.1.0 or later) says
+what a Bible's content contains: `footnotes`,
 `crossReferences`, `sectionHeadings`, `poetry`, `wordsOfJesus`, `introductions`, `verseRanges`,
 `verseSegments`, `mappedVerses` (booleans) and `divineName` (`marked`, `smallCaps` or `none`). A
 missing flag means unknown, not `false`, and `features` can be `{}` or absent. The `features` filter
@@ -152,7 +153,7 @@ curl -s -H "api-key: $BIBLE_API_KEY" "https://rest.api.bible/v1/audio-bibles/<au
 
 Other audio methods: `audioBibles.get`, `listBooks`, `getBook` and `listChapters`.
 
-Audio Bibles carry `features` too: `timecodes` and `sections` (booleans) and `recordingStyle`
+Audio Bibles carry `features` too (SDK 2.1.0 or later): `timecodes` and `sections` (booleans) and `recordingStyle`
 (`drama` or `non-drama`). `audioBibles.list({ features: ['timecodes'] })` keeps audio Bibles that
 have timecodes; the filter takes `timecodes` and `sections` only.
 

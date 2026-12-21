@@ -258,7 +258,7 @@ bibles.get(bibleId: string, signal?: AbortSignal): Promise<ApiResponse<Bible>>
 
 **`BibleListParams`:** `language?`, `abbreviation?`, `name?`, `ids?: string[]`, `includeFullDetails?: boolean`, `features?: TextBibleFeatureFlag[]`
 
-`Bible.features` says what a Bible's content contains: `footnotes`, `crossReferences`, `sectionHeadings`, `poetry`, `wordsOfJesus`, `introductions`, `verseRanges`, `verseSegments` and `mappedVerses` (booleans), and `divineName` (`'marked'`, `'smallCaps'` or `'none'`). It is returned by `list` and `get`. A missing flag means api.bible doesn't know, so check for `true` or `false` rather than treating a missing flag as `false`. `features` can also be `{}` or absent. To list only Bibles that have certain features, pass their names:
+`Bible.features` (2.1.0 or later) says what a Bible's content contains: `footnotes`, `crossReferences`, `sectionHeadings`, `poetry`, `wordsOfJesus`, `introductions`, `verseRanges`, `verseSegments` and `mappedVerses` (booleans), and `divineName` (`'marked'`, `'smallCaps'` or `'none'`). It is returned by `list` and `get`. A missing flag means api.bible doesn't know, so check for `true` or `false` rather than treating a missing flag as `false`. `features` can also be `{}` or absent. To list only Bibles that have certain features, pass their names:
 
 ```typescript
 const { data } = await client.bibles.list({ language: 'eng', features: ['footnotes', 'wordsOfJesus'] });

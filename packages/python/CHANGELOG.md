@@ -34,6 +34,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `ChapterSummary.reference`, `SectionSummary.chapter_id`, and `title` on
     section `next` / `previous` pointers.
 
+### Changed
+
+- Fields that 1.5.0 left in `model_extra` are now typed, so reading them the old
+  way changes:
+  - Nested values are models, not dicts: `bible.features`, `bible.audio_bibles`,
+    `chapter.next` / `previous` and `chapter.section` on audio chapters, and
+    `book.chapters` on audio books. Read `chapter.next.id`, not
+    `chapter.next["id"]`; `model_dump(by_alias=True)` still gives the API's dicts.
+  - Each value lives under its snake_case attribute, so the camelCase spelling no
+    longer works as an attribute: use `chapter.expires_at` (now an `int`), not
+    `chapter.expiresAt`, and `bible.name_local`, not `bible.nameLocal`.
+
 ## [1.5.0] - 2026-11-20
 
 ### Added
