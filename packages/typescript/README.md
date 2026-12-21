@@ -256,7 +256,13 @@ bibles.list(params?: BibleListParams, signal?: AbortSignal): Promise<ApiResponse
 bibles.get(bibleId: string, signal?: AbortSignal): Promise<ApiResponse<Bible>>
 ```
 
-**`BibleListParams`:** `language?`, `abbreviation?`, `name?`, `ids?: string[]`, `includeFullDetails?: boolean`
+**`BibleListParams`:** `language?`, `abbreviation?`, `name?`, `ids?: string[]`, `includeFullDetails?: boolean`, `features?: TextBibleFeatureFlag[]`
+
+`Bible.features` says what a Bible's content contains: `footnotes`, `crossReferences`, `sectionHeadings`, `poetry`, `wordsOfJesus`, `introductions`, `verseRanges`, `verseSegments` and `mappedVerses` (booleans), and `divineName` (`'marked'`, `'smallCaps'` or `'none'`). It is returned by `list` and `get`. A missing flag means api.bible doesn't know, so check for `true` or `false` rather than treating a missing flag as `false`. `features` can also be `{}` or absent. To list only Bibles that have certain features, pass their names:
+
+```typescript
+const { data } = await client.bibles.list({ language: 'eng', features: ['footnotes', 'wordsOfJesus'] });
+```
 
 ---
 
@@ -331,6 +337,10 @@ data.timecodes?.forEach(({ verseId, start, end }) => console.log(verseId, start,
 ```
 
 The older `getChapter(audioBibleId, chapterId, signal)` form still works.
+
+**`AudioBibleListParams`:** `language?`, `abbreviation?`, `name?`, `ids?: string[]`, `includeFullDetails?: boolean`, `features?: AudioBibleFeatureFlag[]`
+
+Audio Bibles carry `features` too, with `timecodes` and `sections` (booleans) and `recordingStyle` (`'drama'` or `'non-drama'`). As with text Bibles, a missing flag means unknown. The `features` filter accepts `'timecodes'` and `'sections'`.
 
 ---
 

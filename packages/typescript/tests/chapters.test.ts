@@ -224,3 +224,24 @@ describe("ChaptersResource", () => {
     });
   });
 });
+
+describe("ChapterSummary.reference", () => {
+  it("is typed on list results and optional", async () => {
+    const fetchFn = vi.fn().mockResolvedValue(
+      mockResponse(200, {
+        data: [
+          { ...mockChapterSummary, reference: "Genesis 1" },
+          { ...mockChapterSummary, id: "GEN.2", number: "2" },
+        ],
+        meta: {},
+      }),
+    );
+    const { data } = await makeClient(fetchFn as unknown as typeof fetch).chapters.list(
+      BIBLE_ID,
+      BOOK_ID,
+    );
+    const reference: string | undefined = data[0].reference;
+    expect(reference).toBe("Genesis 1");
+    expect(data[1].reference).toBeUndefined();
+  });
+});

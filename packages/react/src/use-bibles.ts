@@ -11,7 +11,7 @@ import type { AsyncResource } from './types.js';
  * {@link useAudioBibles}). All lifecycle/state lives in {@link useAsyncResource}.
  *
  * @param params  Optional filters: `language`, `abbreviation`, `name`, `ids`,
- *                `includeFullDetails`.
+ *                `includeFullDetails`, `features`.
  */
 export function useBibles(params?: BibleListParams): AsyncResource<Bible[]> {
   return useAsyncResource<Bible[]>(

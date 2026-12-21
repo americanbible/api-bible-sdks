@@ -11,6 +11,8 @@ export const AudioChapterSummarySchema = z.object({
   // include-chapters. Same reuse trap ChapterSummarySchema avoids by leaving
   // reference to ChapterSchema.
   reference: z.string().optional(),
+  // Sent on the chapters embedded under include-chapters.
+  position: z.coerce.number().optional(),
 }).passthrough();
 
 export type AudioChapterSummary = z.infer<typeof AudioChapterSummarySchema>;
@@ -38,6 +40,14 @@ const AudioChapterNavSchema = z.object({
   number: z.coerce.string(),
 }).passthrough();
 
+// Present only when the chapter's book is stored as audio sections. Names the
+// section that `resourceUrl` plays, which can begin in the previous chapter.
+const AudioChapterSectionSchema = z.object({
+  id: z.string(),
+  firstVerseId: z.string(),
+  lastVerseId: z.string(),
+}).passthrough();
+
 export const AudioChapterSchema = AudioChapterSummarySchema.extend({
   // Re-narrowed: the chapter detail endpoint always sends `reference`. Only the
   // embedded AudioBookSummary.chapters shape omits it, so leaving the summary's
@@ -48,6 +58,7 @@ export const AudioChapterSchema = AudioChapterSummarySchema.extend({
   // Present only when the request sets `includeTimecodes` and api.bible has
   // timecode data for the chapter.
   timecodes: z.array(TimecodeSchema).optional(),
+  section: AudioChapterSectionSchema.optional(),
   expiresAt: z.coerce.number(),
   next: AudioChapterNavSchema.optional(),
   previous: AudioChapterNavSchema.optional(),
@@ -67,6 +78,25 @@ export const AudioBookSummarySchema = z.object({
 
 export type AudioBookSummary = z.infer<typeof AudioBookSummarySchema>;
 
+/**
+ * `recordingStyle` values api.bible documents today. Typed open-ended so a
+ * value added later still parses.
+ */
+export type RecordingStyle = 'drama' | 'non-drama' | (string & {});
+
+// What an audio Bible contains. As with TextBibleFeaturesSchema, a missing flag
+// means unknown, and `features` itself can be `{}` or absent.
+export const AudioBibleFeaturesSchema = z.object({
+  timecodes: z.boolean().optional(),
+  sections: z.boolean().optional(),
+  recordingStyle: (z.string() as z.ZodType<RecordingStyle>).optional(),
+}).passthrough();
+
+export type AudioBibleFeatures = z.infer<typeof AudioBibleFeaturesSchema>;
+
+/** The audio Bible features that `audioBibles.list({ features })` can filter on. */
+export type AudioBibleFeatureFlag = 'timecodes' | 'sections';
+
 export const AudioBibleSummarySchema = z.object({
   id: z.string(),
   dblId: z.string().optional().nullable(),
@@ -81,6 +111,8 @@ export const AudioBibleSummarySchema = z.object({
   relatedDbl: z.string().optional().nullable(),
   type: z.string().nullable(),
   updatedAt: z.string().nullable(),
+  // On list and single responses (list calls parse this summary schema).
+  features: AudioBibleFeaturesSchema.optional(),
 }).passthrough();
 
 export type AudioBibleSummary = z.infer<typeof AudioBibleSummarySchema>;
@@ -107,6 +139,12 @@ export type AudioBibleListParams = {
   ids?: string[];
   /** Include full audio Bible details (copyright, info, …). Default: `false`. */
   includeFullDetails?: boolean;
+  /**
+   * Only return audio Bibles that have every listed feature. Sent as a comma-separated
+   * `features` value. Accepts the true/false flags only (`timecodes`, `sections`); the API
+   * answers 400 for anything else. An empty array sends nothing.
+   */
+  features?: AudioBibleFeatureFlag[];
 };
 
 export type AudioBookListParams = {

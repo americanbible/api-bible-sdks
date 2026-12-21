@@ -4,7 +4,14 @@ import builtins  # `list` method below shadows the builtin in later annotations
 from collections.abc import Mapping
 
 from .._serialize import to_query
-from ..models import ApiResponse, AudioBible, AudioBibleSummary, AudioBook, AudioChapter
+from ..models import (
+    ApiResponse,
+    AudioBible,
+    AudioBibleFeatureFlag,
+    AudioBibleSummary,
+    AudioBook,
+    AudioChapter,
+)
 from ._base import BaseResource, _AsyncBaseResource
 
 
@@ -19,16 +26,21 @@ class AudioBiblesResource(BaseResource):
         name: str | None = None,
         ids: list[str] | None = None,
         include_full_details: bool | None = None,
+        features: list[AudioBibleFeatureFlag] | None = None,
         timeout: float | None = None,
         headers: Mapping[str, str] | None = None,
     ) -> list[AudioBibleSummary]:
-        """Return the audio bibles matching the given filters."""
+        """Return the audio bibles matching the given filters.
+
+        ``features`` keeps only audio bibles that have every listed feature.
+        """
         params = to_query(
             language=language,
             abbreviation=abbreviation,
             name=name,
             ids=ids,
             include_full_details=include_full_details,
+            features=features or None,
         )
         resp = self._transport.request(
             "GET",
@@ -160,16 +172,21 @@ class AsyncAudioBiblesResource(_AsyncBaseResource):
         name: str | None = None,
         ids: list[str] | None = None,
         include_full_details: bool | None = None,
+        features: list[AudioBibleFeatureFlag] | None = None,
         timeout: float | None = None,
         headers: Mapping[str, str] | None = None,
     ) -> list[AudioBibleSummary]:
-        """Return the audio bibles matching the given filters."""
+        """Return the audio bibles matching the given filters.
+
+        ``features`` keeps only audio bibles that have every listed feature.
+        """
         params = to_query(
             language=language,
             abbreviation=abbreviation,
             name=name,
             ids=ids,
             include_full_details=include_full_details,
+            features=features or None,
         )
         resp = await self._transport.request(
             "GET",

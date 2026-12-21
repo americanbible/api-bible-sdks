@@ -20,8 +20,10 @@ Every SDK method takes an optional `AbortSignal` as its last argument.
 ```ts
 const { data: english } = await client.bibles.list({ language: 'eng' });
 const { data: withDetails } = await client.bibles.list({ ids: [bibleId], includeFullDetails: true });
+const { data: withNotes } = await client.bibles.list({ language: 'eng', features: ['footnotes'] });
 const { data: bible } = await client.bibles.get(bibleId);
-console.log(english.length, withDetails[0]?.copyright, bible.name, bible.copyright, bible.info);
+console.log(english.length, withDetails[0]?.copyright, withNotes.length, bible.name, bible.copyright, bible.info);
+console.log(bible.features?.footnotes === true, bible.features?.divineName);
 ```
 
 ```bash
@@ -29,9 +31,16 @@ curl -s -H "api-key: $BIBLE_API_KEY" "https://rest.api.bible/v1/bibles?language=
 curl -s -H "api-key: $BIBLE_API_KEY" "https://rest.api.bible/v1/bibles/de4e12af7f28f599-01"
 ```
 
-`bibles.list` takes `language`, `abbreviation`, `name`, `ids` and `includeFullDetails`.
+`bibles.list` takes `language`, `abbreviation`, `name`, `ids`, `includeFullDetails` and `features`.
 `copyright` and `info` are left out of the plain listing. Get them from `bibles.get` or from
 `includeFullDetails: true`.
+
+`features` (on `list` and `get`) says what a Bible's content contains: `footnotes`,
+`crossReferences`, `sectionHeadings`, `poetry`, `wordsOfJesus`, `introductions`, `verseRanges`,
+`verseSegments`, `mappedVerses` (booleans) and `divineName` (`marked`, `smallCaps` or `none`). A
+missing flag means unknown, not `false`, and `features` can be `{}` or absent. The `features` filter
+(`features=footnotes,wordsOfJesus` on the wire) keeps Bibles that have every listed flag; it takes
+the boolean flags only, and anything else is a 400.
 
 ## Books
 
@@ -142,6 +151,10 @@ curl -s -H "api-key: $BIBLE_API_KEY" "https://rest.api.bible/v1/audio-bibles/<au
 ```
 
 Other audio methods: `audioBibles.get`, `listBooks`, `getBook` and `listChapters`.
+
+Audio Bibles carry `features` too: `timecodes` and `sections` (booleans) and `recordingStyle`
+(`drama` or `non-drama`). `audioBibles.list({ features: ['timecodes'] })` keeps audio Bibles that
+have timecodes; the filter takes `timecodes` and `sections` only.
 
 - `resourceUrl` is a **signed URL that expires**, by default about an hour after the request.
   `expiresAt` says exactly when. Request the chapter when the user is about to play it, and don't

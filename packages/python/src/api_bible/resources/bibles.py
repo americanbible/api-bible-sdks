@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 from .._serialize import to_query
-from ..models import ApiResponse, Bible
+from ..models import ApiResponse, Bible, TextBibleFeatureFlag
 from ._base import BaseResource, _AsyncBaseResource
 
 
@@ -18,16 +18,21 @@ class BiblesResource(BaseResource):
         name: str | None = None,
         ids: list[str] | None = None,
         include_full_details: bool | None = None,
+        features: list[TextBibleFeatureFlag] | None = None,
         timeout: float | None = None,
         headers: Mapping[str, str] | None = None,
     ) -> list[Bible]:
-        """Return the bibles matching the given filters."""
+        """Return the bibles matching the given filters.
+
+        ``features`` keeps only bibles that have every listed feature.
+        """
         params = to_query(
             language=language,
             abbreviation=abbreviation,
             name=name,
             ids=ids,
             include_full_details=include_full_details,
+            features=features or None,
         )
         resp = self._transport.request(
             "GET",
@@ -69,16 +74,21 @@ class AsyncBiblesResource(_AsyncBaseResource):
         name: str | None = None,
         ids: list[str] | None = None,
         include_full_details: bool | None = None,
+        features: list[TextBibleFeatureFlag] | None = None,
         timeout: float | None = None,
         headers: Mapping[str, str] | None = None,
     ) -> list[Bible]:
-        """Return the bibles matching the given filters."""
+        """Return the bibles matching the given filters.
+
+        ``features`` keeps only bibles that have every listed feature.
+        """
         params = to_query(
             language=language,
             abbreviation=abbreviation,
             name=name,
             ids=ids,
             include_full_details=include_full_details,
+            features=features or None,
         )
         resp = await self._transport.request(
             "GET",

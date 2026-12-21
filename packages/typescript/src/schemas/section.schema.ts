@@ -8,6 +8,11 @@ export const SectionSummarySchema = z.object({
   bookId: z.string(),
   chapterId: z.string().optional(),
   title: z.string().optional(),
+  firstVerseId: z.string().optional(),
+  lastVerseId: z.string().optional(),
+  // The same verses in the Bible's own numbering, where it differs.
+  firstVerseOrgId: z.string().optional(),
+  lastVerseOrgId: z.string().optional(),
   position: z.coerce.number().optional(),
 }).passthrough();
 

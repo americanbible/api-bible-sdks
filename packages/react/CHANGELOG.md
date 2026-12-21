@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `params` requires `@americanbible/api-bible-sdk` 2.1.0; without `params` the
   hook works on any 2.x core. Release core 2.1.0 first, then raise this
   package's peer and dev dependency to `^2.1.0`.
+- `useBibles` and `useAudioBibles` pass the core's new `features` filter
+  through, and the `features` blocks appear on the Bibles they return. Both
+  need core 2.1.0; the re-exported types (`TextBibleFeatures`,
+  `AudioBibleFeatures`, …) come from the core.
 
 ## [1.1.0] - 2026-11-11
 

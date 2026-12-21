@@ -146,3 +146,20 @@ describe("PassagesResource", () => {
     });
   });
 });
+
+describe("Passage fields from the API reference", () => {
+  it("parses bookId and chapterIds", async () => {
+    const fetchFn = vi.fn().mockResolvedValue(
+      mockResponse(200, {
+        data: { ...mockPassage, bookId: "GEN", chapterIds: ["GEN.1", "GEN.2"] },
+        meta: {},
+      }),
+    );
+    const { data } = await makeClient(fetchFn as unknown as typeof fetch).passages.get(
+      BIBLE_ID,
+      PASSAGE_ID,
+    );
+    expect(data.bookId).toBe("GEN");
+    expect(data.chapterIds).toEqual(["GEN.1", "GEN.2"]);
+  });
+});

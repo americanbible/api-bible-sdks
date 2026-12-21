@@ -7,6 +7,9 @@ export const ChapterSummarySchema = z.object({
   bibleId: z.string(),
   bookId: z.string(),
   number: z.string(),
+  // The chapters list sends it; the chapters embedded in a book under
+  // include-chapters do not.
+  reference: z.string().optional(),
   position: z.coerce.number().optional(),
 }).passthrough();
 
@@ -17,7 +20,6 @@ const ChapterNavSchema = z.object({
 }).passthrough();
 
 export const ChapterSchema = ChapterSummarySchema.extend({
-  reference: z.string().optional(),
   verseCount: z.number().optional(),
   content: ContentFieldSchema.optional(),
   // Returned on every chapter detail; the summaries in list responses omit it.

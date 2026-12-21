@@ -15,6 +15,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   them. Call it as `getChapter(audioBibleId, chapterId, params?, signal?)`; the
   existing `getChapter(audioBibleId, chapterId, signal)` form still works.
 - `Timecode` type export for the entries of `AudioChapter.timecodes`.
+- `Bible.features` and `AudioBibleSummary.features` / `AudioBible.features`,
+  typed as `TextBibleFeatures` and `AudioBibleFeatures`, on list and single
+  responses. Every flag is optional because a missing flag means unknown, and
+  `features` can be `{}` or absent. `divineName` and `recordingStyle` accept
+  values added later, and so does the block itself.
+- A `features` filter on `bibles.list` and `audioBibles.list`, sent
+  comma-separated. It is typed `TextBibleFeatureFlag[]` / `AudioBibleFeatureFlag[]`
+  because the API answers 400 for anything other than the boolean flags.
+- Fields api.bible already returned, now typed instead of passed through:
+  `Passage.bookId` and `chapterIds`; `firstVerseId`, `lastVerseId`,
+  `firstVerseOrgId` and `lastVerseOrgId` on sections and section summaries;
+  `ChapterSummary.reference`; `AudioChapterSummary.position`; and
+  `AudioChapter.section`, set when a book's audio is stored by section.
 
 ### Fixed
 

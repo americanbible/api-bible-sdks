@@ -245,3 +245,176 @@ def test_invalid_path_ids_raise_without_request(
 
     with make_client(handler) as client, pytest.raises(InvalidInputError):
         call(client)
+
+
+# API-2029. A missing flag means unknown, so it must stay ``None`` rather than
+# become ``False``, and ``features`` itself can be ``{}`` or absent.
+_TEXT_FEATURES = {
+    "footnotes": True,
+    "crossReferences": False,
+    "sectionHeadings": True,
+    "poetry": True,
+    "wordsOfJesus": True,
+    "divineName": "smallCaps",
+    "introductions": True,
+    "verseRanges": False,
+    "verseSegments": False,
+    "mappedVerses": True,
+}
+
+
+def _bible(**extra: object) -> dict[str, object]:
+    return {"id": "b1", "name": "Test", **extra}
+
+
+def test_bible_features_full_empty_absent_and_unknown(make_client) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "data": [
+                    _bible(features=_TEXT_FEATURES),
+                    _bible(features={}),
+                    _bible(),
+                    _bible(features={"divineName": "outlined", "studyNotes": True}),
+                ]
+            },
+        )
+
+    with make_client(handler) as client:
+        full, empty, absent, unknown = client.bibles.list()
+
+    assert full.features is not None
+    assert full.features.cross_references is False
+    assert full.features.divine_name == "smallCaps"
+    assert full.features.mapped_verses is True
+    assert empty.features is not None
+    assert empty.features.footnotes is None
+    assert absent.features is None
+    assert unknown.features is not None
+    assert unknown.features.divine_name == "outlined"
+    assert unknown.features.model_extra == {"studyNotes": True}
+
+
+def test_audio_bible_features_on_list_and_get(make_client) -> None:
+    features = {"timecodes": True, "sections": False, "recordingStyle": "drama"}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/audio-bibles"):
+            return httpx.Response(
+                200, json={"data": [_bible(features=features), _bible(features={}), _bible()]}
+            )
+        return httpx.Response(
+            200, json={"data": _bible(features=features, copyright="Public Domain", info=None)}
+        )
+
+    with make_client(handler) as client:
+        full, empty, absent = client.audio_bibles.list()
+        single = client.audio_bibles.get("b1")
+
+    assert full.features is not None
+    assert full.features.timecodes is True
+    assert full.features.recording_style == "drama"
+    assert empty.features is not None
+    assert empty.features.sections is None
+    assert absent.features is None
+    assert single.features is not None
+    assert single.features.sections is False
+    assert single.copyright == "Public Domain"
+
+
+@pytest.mark.parametrize(
+    ("call", "expected"),
+    [
+        (lambda c: c.bibles.list(features=["footnotes", "wordsOfJesus"]), "footnotes,wordsOfJesus"),
+        (lambda c: c.audio_bibles.list(features=["timecodes", "sections"]), "timecodes,sections"),
+        (lambda c: c.bibles.list(features=[]), None),
+    ],
+    ids=["bibles", "audio-bibles", "empty-filter"],
+)
+def test_features_filter_is_sent_comma_separated(
+    make_client, call: Callable[[BibleClient], object], expected: str | None
+) -> None:
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json={"data": []})
+
+    with make_client(handler) as client:
+        call(client)
+
+    assert seen[0].url.params.get("features") == expected
+
+
+# API-2164: fields the API reference documents that the models left to
+# ``model_extra``.
+def test_content_fields_from_the_api_reference(make_client) -> None:
+    payloads: dict[str, object] = {
+        "/v1/bibles/b1/books/GEN/chapters": [
+            {
+                "id": "GEN.1",
+                "bibleId": "b1",
+                "bookId": "GEN",
+                "number": "1",
+                "reference": "Genesis 1",
+            }
+        ],
+        "/v1/bibles/b1/sections/GEN.S1": {
+            "id": "GEN.S1",
+            "bibleId": "b1",
+            "bookId": "GEN",
+            "chapterId": "GEN.1",
+            "next": {"id": "GEN.S2", "title": "The Seventh Day"},
+        },
+        "/v1/bibles/b1": _bible(
+            nameLocal="Prueba",
+            relatedDbl=None,
+            audioBibles=[{"id": "a1", "name": "Audio", "dblId": "d1"}],
+        ),
+        "/v1/audio-bibles/a1/books/GEN": {
+            "id": "GEN",
+            "bibleId": "a1",
+            "chapters": [
+                {"id": "GEN.1", "bibleId": "a1", "bookId": "GEN", "number": "1", "position": 1}
+            ],
+        },
+        "/v1/audio-bibles/a1/chapters/LUK.7": {
+            "id": "LUK.7",
+            "bibleId": "a1",
+            "bookId": "LUK",
+            "number": "7",
+            "reference": "Luke 7",
+            "resourceUrl": "https://invalid.example.com/LUK.S40.mp3",
+            "expiresAt": "1796110071",
+            "copyright": "Public Domain",
+            "section": {"id": "LUK.S40", "firstVerseId": "LUK.7.36", "lastVerseId": "LUK.8.3"},
+            "next": {"id": "LUK.8", "number": 8, "bookId": "LUK"},
+        },
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"data": payloads[request.url.path]})
+
+    with make_client(handler) as client:
+        chapters = client.chapters.list("b1", "GEN")
+        section = client.sections.get("b1", "GEN.S1")
+        bible = client.bibles.get("b1")
+        book = client.audio_bibles.get_book("a1", "GEN", include_chapters=True)
+        chapter = client.audio_bibles.get_chapter("a1", "LUK.7")
+
+    assert chapters[0].reference == "Genesis 1"
+    assert section.chapter_id == "GEN.1"
+    assert section.next is not None
+    assert section.next.title == "The Seventh Day"
+    assert bible.name_local == "Prueba"
+    assert bible.audio_bibles[0].dbl_id == "d1"
+    assert book.chapters is not None
+    assert book.chapters[0].position == 1
+    assert chapter.reference == "Luke 7"
+    assert chapter.expires_at == 1796110071
+    assert chapter.copyright == "Public Domain"
+    assert chapter.section is not None
+    assert chapter.section.last_verse_id == "LUK.8.3"
+    assert chapter.next is not None
+    assert chapter.next.number == "8"

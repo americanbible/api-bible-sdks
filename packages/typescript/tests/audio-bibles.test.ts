@@ -588,3 +588,90 @@ describe("AudioBiblesResource", () => {
     });
   });
 });
+
+// API-2029: the audio side of the features block. List calls parse
+// AudioBibleSummarySchema, so the field has to be there, not only on the full
+// AudioBible.
+describe("AudioBible.features", () => {
+  const fullFeatures = { timecodes: true, sections: false, recordingStyle: "drama" };
+
+  async function listWith(...bibles: object[]) {
+    const fetchFn = vi
+      .fn()
+      .mockResolvedValue(mockResponse(200, { data: bibles, meta: {} }));
+    return (await makeClient(fetchFn as unknown as typeof fetch).audioBibles.list()).data;
+  }
+
+  it("parses a full block on list and get", async () => {
+    const [listed] = await listWith({ ...mockAudioBibleSummary, features: fullFeatures });
+    expect(listed.features).toEqual(fullFeatures);
+
+    const fetchFn = vi.fn().mockResolvedValue(
+      mockResponse(200, { data: { ...mockAudioBible, features: fullFeatures }, meta: {} }),
+    );
+    const { data } = await makeClient(fetchFn as unknown as typeof fetch).audioBibles.get(
+      AUDIO_BIBLE_ID,
+    );
+    expect(data.features?.recordingStyle).toBe("drama");
+  });
+
+  it("parses an empty block and a missing one", async () => {
+    const [empty, absent] = await listWith(
+      { ...mockAudioBibleSummary, features: {} },
+      mockAudioBibleSummary,
+    );
+    expect(empty.features).toEqual({});
+    expect(empty.features).not.toHaveProperty("timecodes");
+    expect(absent.features).toBeUndefined();
+  });
+
+  it("keeps flags and recordingStyle values it does not know", async () => {
+    const [bible] = await listWith({
+      ...mockAudioBibleSummary,
+      features: { recordingStyle: "choral", music: true },
+    });
+    expect(bible.features?.recordingStyle).toBe("choral");
+    expect(bible.features).toHaveProperty("music", true);
+  });
+
+  it("sends the features filter as a comma-separated value", async () => {
+    const fetchFn = vi.fn().mockResolvedValue(mockResponse(200, { data: [], meta: {} }));
+    await makeClient(fetchFn as unknown as typeof fetch).audioBibles.list({
+      features: ["timecodes", "sections"],
+    });
+    const calledUrl = new URL((fetchFn.mock.calls[0] as [string])[0]);
+    expect(calledUrl.searchParams.get("features")).toBe("timecodes,sections");
+  });
+});
+
+describe("AudioChapter fields from the API reference", () => {
+  it("parses the section an audio chapter plays", async () => {
+    const section = { id: "LUK.S40", firstVerseId: "LUK.7.36", lastVerseId: "LUK.8.3" };
+    const fetchFn = vi.fn().mockResolvedValue(
+      mockResponse(200, { data: { ...mockAudioChapter, section }, meta: {} }),
+    );
+    const { data } = await makeClient(fetchFn as unknown as typeof fetch).audioBibles.getChapter(
+      AUDIO_BIBLE_ID,
+      CHAPTER_ID,
+    );
+    expect(data.section).toEqual(section);
+  });
+
+  it("parses the position of chapters embedded in a book", async () => {
+    const book = {
+      id: BOOK_ID,
+      bibleId: AUDIO_BIBLE_ID,
+      abbreviation: "Gen",
+      name: "Genesis",
+      chapters: [{ id: CHAPTER_ID, bibleId: AUDIO_BIBLE_ID, bookId: BOOK_ID, number: "1", position: 1 }],
+    };
+    const fetchFn = vi.fn().mockResolvedValue(mockResponse(200, { data: book, meta: {} }));
+    const { data } = await makeClient(fetchFn as unknown as typeof fetch).audioBibles.getBook(
+      AUDIO_BIBLE_ID,
+      BOOK_ID,
+      { includeChapters: true },
+    );
+    expect(data.chapters?.[0].position).toBe(1);
+    expect(data.chapters?.[0].reference).toBeUndefined();
+  });
+});

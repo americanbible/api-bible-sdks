@@ -210,3 +210,77 @@ describe('BiblesResource', () => {
     });
   });
 });
+
+// API-2029. A missing flag means unknown, so it must stay missing rather than
+// become `false`, and `features` itself can be `{}` or absent.
+describe('Bible.features', () => {
+  const fullFeatures = {
+    footnotes: true,
+    crossReferences: false,
+    sectionHeadings: true,
+    poetry: true,
+    wordsOfJesus: true,
+    divineName: 'smallCaps',
+    introductions: true,
+    verseRanges: false,
+    verseSegments: false,
+    mappedVerses: true,
+  };
+
+  async function listWith(...bibles: object[]) {
+    const fetchFn = vi
+      .fn()
+      .mockResolvedValue(mockResponse(200, { data: bibles, meta: {} }));
+    return (await makeClient(fetchFn as unknown as typeof fetch).bibles.list()).data;
+  }
+
+  it('parses a full block on list and get', async () => {
+    const [listed] = await listWith({ ...mockBible, features: fullFeatures });
+    expect(listed.features).toEqual(fullFeatures);
+
+    const fetchFn = vi.fn().mockResolvedValue(
+      mockResponse(200, { data: { ...mockBibleFullDetails, features: fullFeatures }, meta: {} }),
+    );
+    const { data } = await makeClient(fetchFn as unknown as typeof fetch).bibles.get(BIBLE_ID);
+    expect(data.features?.divineName).toBe('smallCaps');
+  });
+
+  it('keeps missing flags missing in an empty or partial block', async () => {
+    const [empty, partial] = await listWith(
+      { ...mockBible, features: {} },
+      { ...mockBible, features: { poetry: true } },
+    );
+    expect(empty.features).toEqual({});
+    expect(partial.features?.poetry).toBe(true);
+    expect(partial.features).not.toHaveProperty('footnotes');
+  });
+
+  it('parses a Bible without features', async () => {
+    const [bible] = await listWith(mockBible);
+    expect(bible.features).toBeUndefined();
+  });
+
+  it('keeps flags and divineName values it does not know', async () => {
+    const [bible] = await listWith({
+      ...mockBible,
+      features: { divineName: 'outlined', studyNotes: true },
+    });
+    expect(bible.features?.divineName).toBe('outlined');
+    expect(bible.features).toHaveProperty('studyNotes', true);
+  });
+
+  it('sends the features filter as a comma-separated value', async () => {
+    const fetchFn = vi.fn().mockResolvedValue(mockResponse(200, { data: [], meta: {} }));
+    await makeClient(fetchFn as unknown as typeof fetch).bibles.list({
+      features: ['footnotes', 'wordsOfJesus'],
+    });
+    const calledUrl = new URL((fetchFn.mock.calls[0] as [string])[0]);
+    expect(calledUrl.searchParams.get('features')).toBe('footnotes,wordsOfJesus');
+  });
+
+  it('sends no features param for an empty filter', async () => {
+    const fetchFn = vi.fn().mockResolvedValue(mockResponse(200, { data: [], meta: {} }));
+    await makeClient(fetchFn as unknown as typeof fetch).bibles.list({ features: [] });
+    expect((fetchFn.mock.calls[0] as [string])[0]).not.toContain('features');
+  });
+});

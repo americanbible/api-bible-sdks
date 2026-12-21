@@ -9,9 +9,9 @@ attribute names (``populate_by_name``).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Generic, TypeVar
+from typing import Generic, Literal, TypeVar
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 __all__ = [
     "ApiResponse",
@@ -21,6 +21,8 @@ __all__ = [
     "Country",
     "ContentNode",
     "Bible",
+    "TextBibleFeatures",
+    "TextBibleFeatureFlag",
     "Book",
     "ChapterSummary",
     "Chapter",
@@ -31,6 +33,8 @@ __all__ = [
     "Section",
     "AudioBible",
     "AudioBibleSummary",
+    "AudioBibleFeatures",
+    "AudioBibleFeatureFlag",
     "AudioBook",
     "AudioChapter",
     "Timecode",
@@ -101,6 +105,68 @@ class _Nav(_Model):
     id: str | None = None
     number: str | None = None
     book_id: str | None = Field(default=None, alias="bookId")
+    # Set on section pointers, which carry no number.
+    title: str | None = None
+
+
+class TextBibleFeatures(_Model):
+    """What a text Bible's content contains.
+
+    Every flag is optional: ``None`` means api.bible doesn't know, not ``False``.
+    ``divine_name`` is ``"marked"``, ``"smallCaps"`` or ``"none"`` today and is
+    typed ``str`` so a value added later still parses. Flags added later are kept
+    as extra fields.
+    """
+
+    footnotes: bool | None = None
+    cross_references: bool | None = Field(default=None, alias="crossReferences")
+    section_headings: bool | None = Field(default=None, alias="sectionHeadings")
+    poetry: bool | None = None
+    words_of_jesus: bool | None = Field(default=None, alias="wordsOfJesus")
+    divine_name: str | None = Field(default=None, alias="divineName")
+    introductions: bool | None = None
+    verse_ranges: bool | None = Field(default=None, alias="verseRanges")
+    verse_segments: bool | None = Field(default=None, alias="verseSegments")
+    mapped_verses: bool | None = Field(default=None, alias="mappedVerses")
+
+
+class AudioBibleFeatures(_Model):
+    """What an audio Bible contains.
+
+    As with :class:`TextBibleFeatures`, ``None`` means unknown.
+    ``recording_style`` is ``"drama"`` or ``"non-drama"`` today.
+    """
+
+    timecodes: bool | None = None
+    sections: bool | None = None
+    recording_style: str | None = Field(default=None, alias="recordingStyle")
+
+
+# The flags ``bibles.list(features=...)`` and ``audio_bibles.list(features=...)``
+# accept, spelled as the API spells them. The API answers 400 for anything else.
+TextBibleFeatureFlag = Literal[
+    "footnotes",
+    "crossReferences",
+    "sectionHeadings",
+    "poetry",
+    "wordsOfJesus",
+    "introductions",
+    "verseRanges",
+    "verseSegments",
+    "mappedVerses",
+]
+AudioBibleFeatureFlag = Literal["timecodes", "sections"]
+
+
+class _AudioBibleRef(_Model):
+    """An audio Bible as embedded in a text Bible's ``audio_bibles``."""
+
+    id: str
+    dbl_id: str | None = Field(default=None, alias="dblId")
+    name: str | None = None
+    name_local: str | None = Field(default=None, alias="nameLocal")
+    description: str | None = None
+    description_local: str | None = Field(default=None, alias="descriptionLocal")
 
 
 class Bible(_Model):
@@ -109,12 +175,17 @@ class Bible(_Model):
     dbl_id: str | None = Field(default=None, alias="dblId")
     abbreviation: str | None = None
     abbreviation_local: str | None = Field(default=None, alias="abbreviationLocal")
+    name_local: str | None = Field(default=None, alias="nameLocal")
     description: str | None = None
     description_local: str | None = Field(default=None, alias="descriptionLocal")
+    related_dbl: str | None = Field(default=None, alias="relatedDbl")
     language: Language | None = None
     countries: list[Country] = Field(default_factory=list)
     type: str | None = None
     updated_at: str | None = Field(default=None, alias="updatedAt")
+    audio_bibles: list[_AudioBibleRef] = Field(default_factory=list, alias="audioBibles")
+    # ``{}`` or absent where api.bible has no feature data.
+    features: TextBibleFeatures | None = None
     # API.Bible's Terms §7 require displaying both. Returned by `bibles.get` and
     # by `bibles.list(include_full_details=True)`; the plain listing omits them,
     # and `info` is null on some Bibles.
@@ -136,11 +207,12 @@ class ChapterSummary(_Model):
     bible_id: str = Field(alias="bibleId")
     book_id: str = Field(alias="bookId")
     number: str
+    # Sent by the chapters list, not by the chapters embedded in a book.
+    reference: str | None = None
     position: int | None = None
 
 
 class Chapter(ChapterSummary):
-    reference: str | None = None
     verse_count: int | None = Field(default=None, alias="verseCount")
     content: ContentField | None = None
     copyright: str | None = None
@@ -181,6 +253,7 @@ class SectionSummary(_Model):
     id: str
     bible_id: str = Field(alias="bibleId")
     book_id: str = Field(alias="bookId")
+    chapter_id: str | None = Field(default=None, alias="chapterId")
     title: str | None = None
     first_verse_id: str | None = Field(default=None, alias="firstVerseId")
     last_verse_id: str | None = Field(default=None, alias="lastVerseId")
@@ -199,17 +272,26 @@ class Section(SectionSummary):
 class AudioBibleSummary(_Model):
     id: str
     name: str
+    dbl_id: str | None = Field(default=None, alias="dblId")
     name_local: str | None = Field(default=None, alias="nameLocal")
     description: str | None = None
+    description_local: str | None = Field(default=None, alias="descriptionLocal")
     abbreviation: str | None = None
+    abbreviation_local: str | None = Field(default=None, alias="abbreviationLocal")
+    related_dbl: str | None = Field(default=None, alias="relatedDbl")
     language: Language | None = None
     countries: list[Country] = Field(default_factory=list)
+    type: str | None = None
+    updated_at: str | None = Field(default=None, alias="updatedAt")
+    # On list and single responses. ``{}`` or absent where api.bible has no data.
+    features: AudioBibleFeatures | None = None
 
 
 class AudioBible(AudioBibleSummary):
-    dbl_id: str | None = Field(default=None, alias="dblId")
     relations: list[Bible] | None = None
-    updated_at: str | None = Field(default=None, alias="updatedAt")
+    # API.Bible's Terms §7 require displaying both, as for a text Bible.
+    copyright: str | None = None
+    info: str | None = None
 
 
 class AudioBook(_Model):
@@ -219,6 +301,8 @@ class AudioBook(_Model):
     name: str | None = None
     name_long: str | None = Field(default=None, alias="nameLong")
     audio: str | None = None
+    # Present with ``include_chapters=True``.
+    chapters: list[AudioChapter] | None = None
 
 
 class Timecode(_Model):
@@ -235,15 +319,50 @@ class Timecode(_Model):
     verse_id: str = Field(alias="verseId")
 
 
+class _AudioNav(_Nav):
+    """An audio chapter's next/previous pointer.
+
+    Some audio Bibles send ``number`` as an int (``2``), others as a string, so
+    it is read as a string either way, matching the text side.
+    """
+
+    @field_validator("number", mode="before")
+    @classmethod
+    def _number_as_str(cls, value: object) -> object:
+        return str(value) if isinstance(value, int) and not isinstance(value, bool) else value
+
+
+class _AudioSection(_Model):
+    """The audio section a chapter's ``resource_url`` plays.
+
+    Set only when the book is stored as audio sections, which can begin in the
+    previous chapter.
+    """
+
+    id: str
+    first_verse_id: str = Field(alias="firstVerseId")
+    last_verse_id: str = Field(alias="lastVerseId")
+
+
 class AudioChapter(_Model):
     id: str
     bible_id: str = Field(alias="bibleId")
     book_id: str = Field(alias="bookId")
     number: str | None = None
+    # Sent by the chapters list and chapter detail. Chapters embedded in a book
+    # send ``position`` instead.
+    reference: str | None = None
+    position: int | None = None
     resource_url: str | None = Field(default=None, alias="resourceUrl")
+    # Unix time (seconds) at which ``resource_url`` stops working.
+    expires_at: int | None = Field(default=None, alias="expiresAt")
     # Present only when requested with ``include_timecodes=True`` and api.bible
     # has timecode data for the chapter.
     timecodes: list[Timecode] | None = None
+    section: _AudioSection | None = None
+    copyright: str | None = None
+    next: _AudioNav | None = None
+    previous: _AudioNav | None = None
 
 
 class SearchVerse(_Model):
