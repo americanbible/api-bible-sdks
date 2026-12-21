@@ -6,6 +6,9 @@ export const PassageSchema = z.object({
   id: z.string(),
   bibleId: z.string(),
   orgId: z.string().optional(),
+  bookId: z.string().optional(),
+  // A passage can span chapters, so this lists every chapter it touches.
+  chapterIds: z.array(z.string()).optional(),
   content: ContentFieldSchema.optional(),
   reference: z.string().optional(),
   verseCount: z.number().optional(),

@@ -10,8 +10,17 @@ export {
   type AudioChapter,
   type AudioChapterGetParams,
   type Timecode,
+  type AudioBibleFeatures,
+  type AudioBibleFeatureFlag,
+  type RecordingStyle,
 } from './schemas/audio-bible.schema.js';
-export { type Bible, type BibleListParams } from './schemas/bible.schema.js';
+export {
+  type Bible,
+  type BibleListParams,
+  type TextBibleFeatures,
+  type TextBibleFeatureFlag,
+  type DivineNameStyle,
+} from './schemas/bible.schema.js';
 export {
   ApiError,
   AuthError,

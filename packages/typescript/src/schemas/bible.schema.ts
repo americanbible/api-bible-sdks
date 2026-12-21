@@ -12,6 +12,43 @@ const EmbeddedAudioBibleSchema = z.object({
   descriptionLocal: z.string().optional().nullable(),
 }).passthrough();
 
+/**
+ * `divineName` values api.bible documents today. Typed open-ended so a value
+ * added later still parses; compare against the known values rather than
+ * assuming the list is complete.
+ */
+export type DivineNameStyle = 'marked' | 'smallCaps' | 'none' | (string & {});
+
+// What a text Bible's content contains. Every flag is optional: a missing flag
+// means unknown, not `false`, and `features` itself can be `{}` or absent.
+// Passthrough keeps flags added later.
+export const TextBibleFeaturesSchema = z.object({
+  footnotes: z.boolean().optional(),
+  crossReferences: z.boolean().optional(),
+  sectionHeadings: z.boolean().optional(),
+  poetry: z.boolean().optional(),
+  wordsOfJesus: z.boolean().optional(),
+  divineName: (z.string() as z.ZodType<DivineNameStyle>).optional(),
+  introductions: z.boolean().optional(),
+  verseRanges: z.boolean().optional(),
+  verseSegments: z.boolean().optional(),
+  mappedVerses: z.boolean().optional(),
+}).passthrough();
+
+export type TextBibleFeatures = z.infer<typeof TextBibleFeaturesSchema>;
+
+/** The text Bible features that `bibles.list({ features })` can filter on. */
+export type TextBibleFeatureFlag =
+  | 'footnotes'
+  | 'crossReferences'
+  | 'sectionHeadings'
+  | 'poetry'
+  | 'wordsOfJesus'
+  | 'introductions'
+  | 'verseRanges'
+  | 'verseSegments'
+  | 'mappedVerses';
+
 export const BibleSchema = z.object({
   id: z.string(),
   dblId: z.string().optional().nullable(),
@@ -33,6 +70,9 @@ export const BibleSchema = z.object({
   // left to passthrough. `info` is null on some Bibles. Mirrors AudioBibleSchema.
   copyright: z.string().optional().nullable(),
   info: z.string().optional().nullable(),
+  // Returned on list and single responses. Absent on environments that predate
+  // the field.
+  features: TextBibleFeaturesSchema.optional(),
 }).passthrough();
 
 export type Bible = z.infer<typeof BibleSchema>;
@@ -52,4 +92,10 @@ export type BibleListParams = {
   ids?: string[];
   /** Include full Bible details (info, copyright, …). Default: `false`. */
   includeFullDetails?: boolean;
+  /**
+   * Only return Bibles that have every listed feature. Sent as a comma-separated
+   * `features` value. Accepts the true/false flags only (see {@link TextBibleFeatureFlag}); the API
+   * answers 400 for anything else. An empty array sends nothing.
+   */
+  features?: TextBibleFeatureFlag[];
 };

@@ -11,6 +11,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Bible.features` and `AudioBibleSummary.features` (also on `AudioBible`),
+  typed as `TextBibleFeatures` and `AudioBibleFeatures`, on list and single
+  responses. Every flag is optional because a missing flag means unknown, and
+  `features` can be `{}` or absent. Flags added later are kept in `model_extra`.
+- A `features` filter on `bibles.list` and `audio_bibles.list` (sync and async),
+  sent comma-separated. It is typed `list[TextBibleFeatureFlag]` /
+  `list[AudioBibleFeatureFlag]`, spelled as the API spells them.
+- Fields api.bible already returned, now typed instead of left in `model_extra`:
+  - `AudioBible.copyright` and `info`, which API.Bible's Terms §7 require you
+    to display.
+  - On `AudioBibleSummary` (and so `AudioBible`): `description_local`,
+    `abbreviation_local`, `related_dbl` and `type`. `dbl_id` and `updated_at`
+    move here from `AudioBible`, so list results carry them too.
+  - On `AudioChapter`: `reference`, `copyright`, `expires_at`, `next` /
+    `previous`, `position` (on chapters embedded in a book) and `section` (when
+    a book's audio is stored by section).
+  - `AudioBook.chapters`, returned with `include_chapters=True`.
+  - On `Bible`: `name_local`, `related_dbl` and `audio_bibles`.
+  - `ChapterSummary.reference`, `SectionSummary.chapter_id`, and `title` on
+    section `next` / `previous` pointers.
+
+### Changed
+
+- Fields that 1.5.0 left in `model_extra` are now typed, so reading them the old
+  way changes:
+  - Nested values are models, not dicts: `bible.features`, `bible.audio_bibles`,
+    `chapter.next` / `previous` and `chapter.section` on audio chapters, and
+    `book.chapters` on audio books. Read `chapter.next.id`, not
+    `chapter.next["id"]`; `model_dump(by_alias=True)` still gives the API's dicts.
+  - Each value lives under its snake_case attribute, so the camelCase spelling no
+    longer works as an attribute: use `chapter.expires_at` (now an `int`), not
+    `chapter.expiresAt`, and `bible.name_local`, not `bible.nameLocal`.
+
 ## [1.5.0] - 2026-11-20
 
 ### Added

@@ -16,7 +16,7 @@ import type { AsyncResource } from './types.js';
  * the hook is always active.
  *
  * @param params  Optional filters (language, abbreviation, name, ids,
- *                includeFullDetails).
+ *                includeFullDetails, features).
  */
 export function useAudioBibles(params?: AudioBibleListParams): AsyncResource<AudioBibleSummary[]> {
   return useAsyncResource<AudioBibleSummary[]>(

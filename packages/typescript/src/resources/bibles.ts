@@ -23,6 +23,9 @@ function bibleListToQuery(
   if (typeof params.includeFullDetails === 'boolean') {
     result['include-full-details'] = params.includeFullDetails ? 'true' : 'false';
   }
+  if (params.features !== undefined && params.features.length > 0) {
+    result['features'] = params.features.join(',');
+  }
   return Object.keys(result).length > 0 ? result : undefined;
 }
 

@@ -243,3 +243,32 @@ describe("SectionsResource", () => {
     });
   });
 });
+
+describe("Section fields from the API reference", () => {
+  const verseRange = {
+    firstVerseId: "GEN.1.1",
+    lastVerseId: "GEN.2.3",
+    firstVerseOrgId: "GEN.1.1",
+    lastVerseOrgId: "GEN.2.3",
+  };
+
+  it("parses the verse range on summaries and the full section", async () => {
+    const listFetch = vi.fn().mockResolvedValue(
+      mockResponse(200, { data: [{ ...mockSectionSummary, ...verseRange }], meta: {} }),
+    );
+    const listed = await makeClient(listFetch as unknown as typeof fetch).sections.listForBook(
+      BIBLE_ID,
+      BOOK_ID,
+    );
+    expect(listed.data[0]).toMatchObject(verseRange);
+
+    const getFetch = vi.fn().mockResolvedValue(
+      mockResponse(200, { data: { ...mockSection, ...verseRange }, meta: {} }),
+    );
+    const { data } = await makeClient(getFetch as unknown as typeof fetch).sections.get(
+      BIBLE_ID,
+      SECTION_ID,
+    );
+    expect(data.lastVerseId).toBe("GEN.2.3");
+  });
+});
