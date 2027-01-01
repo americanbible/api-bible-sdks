@@ -872,7 +872,7 @@
           "bibleId": "aadc8a2f4bdb467b-01",
           "bookId": "GEN",
           "copyright": "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God&#39;s Word has been dedicated to the public domain. The Holy Bible, Berean Standard Audio Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, the Berean Bible Translation Committee, and Barry Hays. This audio narration of God&#39;s Word has been dedicated to the public domain.",
-          "expiresAt": "1796110068",
+          "expiresAt": "1798787956",
           "id": "GEN.1",
           "next": {
             "bookId": "GEN",
@@ -935,7 +935,11 @@
             "dblId": "105a06b6146d11e7",
             "description": null,
             "descriptionLocal": null,
-            "features": {},
+            "features": {
+              "recordingStyle": "drama",
+              "sections": false,
+              "timecodes": true
+            },
             "id": "105a06b6146d11e7-01",
             "language": {
               "id": "eng",
@@ -948,7 +952,7 @@
             "nameLocal": "English - World English Bible 2013 (Drama NT)",
             "relatedDbl": "9879dbb7cfe39e4d",
             "type": "audio",
-            "updatedAt": "2024-07-01T22:16:16.000Z"
+            "updatedAt": "2026-12-14T19:39:48.000Z"
           },
           {
             "abbreviation": "GNTD",
@@ -963,7 +967,11 @@
             "dblId": "4402fb0c29fb11e5",
             "description": null,
             "descriptionLocal": null,
-            "features": {},
+            "features": {
+              "recordingStyle": "non-drama",
+              "sections": false,
+              "timecodes": true
+            },
             "id": "4402fb0c29fb11e5-01",
             "language": {
               "id": "eng",
@@ -976,7 +984,7 @@
             "nameLocal": "Good News Translation (US Version)",
             "relatedDbl": "61fd76eafa1577c2",
             "type": "audio",
-            "updatedAt": "2024-07-01T22:01:29.000Z"
+            "updatedAt": "2026-12-22T08:03:23.000Z"
           }
         ]
       },
@@ -1128,7 +1136,7 @@
             "crossReferences": false,
             "divineName": "none",
             "footnotes": true,
-            "introductions": true,
+            "introductions": false,
             "mappedVerses": true,
             "poetry": true,
             "sectionHeadings": true,
@@ -3633,7 +3641,7 @@
         "data": {
           "bibleId": "bba9f40183526463-01",
           "bookId": "GEN",
-          "content": "The Creation\n    (John 1:1\u20135; Hebrews 11:1\u20133)\n [1] In the beginning God created the heavens and the earth.\n    \n [2] Now the earth was formless and void, and darkness was over the surface of the deep. And the Spirit of God was hovering over the surface of the waters.\n    The First Day\n    \n     [3] And God said, \u201cLet there be light,\u201d  and there was light.  [4] And God saw that the light was good, and He separated the light from the darkness.  [5] God called the light \u201cday,\u201d and the darkness He called \u201cnight.\u201d\n    \n    And there was evening, and there was morning\u2014the first day.\n    The Second Day\n    \n     [6] And God said, \u201cLet there be an expanse  between the waters, to separate the waters from the waters.\u201d  [7] So God made the expanse and separated the waters beneath it from the waters above. And it was so.  [8] God called the expanse \u201csky.\u201d\n    \n    And there was evening, and there was morning\u2014the second day.\n    The Third Day\n    \n     [9] And God said, \u201cLet the waters under the sky be gathered into one place, so that the dry land may appear.\u201d And it was so.  [10] God called the dry land \u201cearth,\u201d and the gathering of waters He called \u201cseas.\u201d And God saw that it was good.\n    \n     [11] Then God said, \u201cLet the earth bring forth vegetation: seed-bearing plants and fruit trees, each bearing fruit with seed according to its kind.\u201d And it was so.  [12] The earth produced vegetation: seed-bearing plants according to their kinds and trees bearing fruit with seed according to their kinds. And God saw that it was good.\n    \n     [13] And there was evening, and there was morning\u2014the third day.\n    The Fourth Day\n    \n     [14] And God said, \u201cLet there be lights in the expanse of the sky to distinguish between the day and the night, and let them be signs to mark the seasons and days and years.  [15] And let them serve as lights in the expanse of the sky to shine upon the earth.\u201d And it was so.\n    \n     [16] God made two great lights: the greater light to rule the day and the lesser light to rule the night. And He made the stars as well.\n    \n     [17] God set these lights in the expanse of the sky to shine upon the earth,  [18] to preside over the day and the night, and to separate the light from the darkness. And God saw that it was good.\n    \n     [19] And there was evening, and there was morning\u2014the fourth day.\n    The Fifth Day\n    \n     [20] And God said, \u201cLet the waters teem with living creatures, and let birds fly above the earth in the open expanse of the sky.\u201d  [21] So God created the great sea creatures and every living thing that moves, with which the waters teemed according to their kinds, and every bird of flight after its kind. And God saw that it was good.\n    \n     [22] Then God blessed them and said, \u201cBe fruitful and multiply and fill the waters of the seas, and let birds multiply on the earth.\u201d\n    \n     [23] And there was evening, and there was morning\u2014the fifth day.\n    The Sixth Day\n    \n     [24] And God said, \u201cLet the earth bring forth living creatures according to their kinds: livestock, land crawlers, and beasts of the earth according to their kinds.\u201d And it was so.  [25] God made the beasts of the earth according to their kinds, the livestock according to their kinds, and everything that crawls upon the earth according to its kind. And God saw that it was good.\n    \n     [26] Then God said, \u201cLet Us make man in Our image, after Our likeness, to rule over the fish of the sea and the birds of the air, over the livestock, and over all the earth itself  and every creature that crawls upon it.\u201d\n    \n   [27] So God created man in His own image;\n    in the image of God He created him;\n    male and female He created them.\n    \n     [28] God blessed them and said to them, \u201cBe fruitful and multiply, and fill the earth and subdue it; rule over the fish of the sea and the birds of the air and every creature that crawls upon the earth.\u201d\n    \n     [29] Then God said, \u201cBehold, I have given you every seed-bearing plant on the face of all the earth, and every tree whose fruit contains seed. They will be yours for food.  [30] And to every beast of the earth and every bird of the air and every creature that crawls upon the earth\u2014everything that has the breath of life in it\u2014I have given every green plant for food.\u201d And it was so.\n    \n     [31] And God looked upon all that He had made, and indeed, it was very good.\n    \n    And there was evening, and there was morning\u2014the sixth day.\n",
+          "content": "The Creation\n    (John 1:1\u20135; Hebrews 11:1\u20133)\n [1] In the beginning God created the heavens and the earth.\n    \n [2] Now the earth was formless and void, and darkness was over the surface of the deep. And the Spirit of God was hovering over the surface of the waters.\n    The First Day\n    \n     [3] And God said, \u201cLet there be light,\u201d and there was light.  [4] And God saw that the light was good, and He separated the light from the darkness.  [5] God called the light \u201cday,\u201d and the darkness He called \u201cnight.\u201d\n    \n    And there was evening, and there was morning\u2014the first day.\n    The Second Day\n    \n     [6] And God said, \u201cLet there be an expanse between the waters, to separate the waters from the waters.\u201d  [7] So God made the expanse and separated the waters beneath it from the waters above. And it was so.  [8] God called the expanse \u201csky.\u201d\n    \n    And there was evening, and there was morning\u2014the second day.\n    The Third Day\n    \n     [9] And God said, \u201cLet the waters under the sky be gathered into one place, so that the dry land may appear.\u201d And it was so.  [10] God called the dry land \u201cearth,\u201d and the gathering of waters He called \u201cseas.\u201d And God saw that it was good.\n    \n     [11] Then God said, \u201cLet the earth bring forth vegetation: seed-bearing plants and fruit trees, each bearing fruit with seed according to its kind.\u201d And it was so.  [12] The earth produced vegetation: seed-bearing plants according to their kinds and trees bearing fruit with seed according to their kinds. And God saw that it was good.\n    \n     [13] And there was evening, and there was morning\u2014the third day.\n    The Fourth Day\n    \n     [14] And God said, \u201cLet there be lights in the expanse of the sky to distinguish between the day and the night, and let them be signs to mark the seasons and days and years.  [15] And let them serve as lights in the expanse of the sky to shine upon the earth.\u201d And it was so.\n    \n     [16] God made two great lights: the greater light to rule the day and the lesser light to rule the night. And He made the stars as well.\n    \n     [17] God set these lights in the expanse of the sky to shine upon the earth,  [18] to preside over the day and the night, and to separate the light from the darkness. And God saw that it was good.\n    \n     [19] And there was evening, and there was morning\u2014the fourth day.\n    The Fifth Day\n    \n     [20] And God said, \u201cLet the waters teem with living creatures, and let birds fly above the earth in the open expanse of the sky.\u201d  [21] So God created the great sea creatures and every living thing that moves, with which the waters teemed according to their kinds, and every bird of flight after its kind. And God saw that it was good.\n    \n     [22] Then God blessed them and said, \u201cBe fruitful and multiply and fill the waters of the seas, and let birds multiply on the earth.\u201d\n    \n     [23] And there was evening, and there was morning\u2014the fifth day.\n    The Sixth Day\n    \n     [24] And God said, \u201cLet the earth bring forth living creatures according to their kinds: livestock, land crawlers, and beasts of the earth according to their kinds.\u201d And it was so.  [25] God made the beasts of the earth according to their kinds, the livestock according to their kinds, and everything that crawls upon the earth according to its kind. And God saw that it was good.\n    \n     [26] Then God said, \u201cLet Us make man in Our image, after Our likeness, to rule over the fish of the sea and the birds of the air, over the livestock, and over all the earth itself and every creature that crawls upon it.\u201d\n    \n   [27] So God created man in His own image;\n    in the image of God He created him;\n    male and female He created them.\n    \n     [28] God blessed them and said to them, \u201cBe fruitful and multiply, and fill the earth and subdue it; rule over the fish of the sea and the birds of the air and every creature that crawls upon the earth.\u201d\n    \n     [29] Then God said, \u201cBehold, I have given you every seed-bearing plant on the face of all the earth, and every tree whose fruit contains seed. They will be yours for food.  [30] And to every beast of the earth and every bird of the air and every creature that crawls upon the earth\u2014everything that has the breath of life in it\u2014I have given every green plant for food.\u201d And it was so.\n    \n     [31] And God looked upon all that He had made, and indeed, it was very good.\n    \n    And there was evening, and there was morning\u2014the sixth day.\n",
           "copyright": "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God's Word has been dedicated to the public domain",
           "id": "GEN.1",
           "next": {
@@ -3662,7 +3670,7 @@
           "chapterIds": [
             "GEN.1"
           ],
-          "content": "The Creation\n    (John 1:1\u20135; Hebrews 11:1\u20133)\n [1] In the beginning God created the heavens and the earth.\n    \n [2] Now the earth was formless and void, and darkness was over the surface of the deep. And the Spirit of God was hovering over the surface of the waters.\n    The First Day\n    \n     [3] And God said, \u201cLet there be light,\u201d  and there was light. \n",
+          "content": "The Creation\n    (John 1:1\u20135; Hebrews 11:1\u20133)\n [1] In the beginning God created the heavens and the earth.\n    \n [2] Now the earth was formless and void, and darkness was over the surface of the deep. And the Spirit of God was hovering over the surface of the waters.\n    The First Day\n    \n     [3] And God said, \u201cLet there be light,\u201d and there was light. \n",
           "copyright": "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God's Word has been dedicated to the public domain",
           "id": "GEN.1.1-GEN.1.3",
           "orgId": "GEN.1.1-GEN.1.3",
@@ -3725,7 +3733,7 @@
               "chapterIds": [
                 "JHN.3"
               ],
-              "content": "<p class=\"b\"></p><p class=\"m\"><span data-number=\"16\" data-sid=\"JHN 3:16\" class=\"v\">16</span>For God so loved the world that He gave His one and only  Son, that everyone who believes in Him shall not perish but have eternal life. <span data-number=\"17\" data-sid=\"JHN 3:17\" class=\"v\">17</span>For God did not send His Son into the world to condemn the world, but to save the world through Him. <span data-number=\"18\" data-sid=\"JHN 3:18\" class=\"v\">18</span>Whoever believes in Him is not condemned, but whoever does not believe has already been condemned, because he has not believed in the name of God\u2019s one and only Son.</p><p class=\"b\"></p><p class=\"m\"><span data-number=\"19\" data-sid=\"JHN 3:19\" class=\"v\">19</span>And this is the verdict: The Light has come into the world, but men loved the darkness rather than the Light because their deeds were evil. </p>",
+              "content": "<p class=\"b\"></p><p class=\"m\"><span data-number=\"16\" data-sid=\"JHN 3:16\" class=\"v\">16</span>For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life. <span data-number=\"17\" data-sid=\"JHN 3:17\" class=\"v\">17</span>For God did not send His Son into the world to condemn the world, but to save the world through Him. <span data-number=\"18\" data-sid=\"JHN 3:18\" class=\"v\">18</span>Whoever believes in Him is not condemned, but whoever does not believe has already been condemned, because he has not believed in the name of God\u2019s one and only Son.</p><p class=\"b\"></p><p class=\"m\"><span data-number=\"19\" data-sid=\"JHN 3:19\" class=\"v\">19</span>And this is the verdict: The Light has come into the world, but men loved the darkness rather than the Light because their deeds were evil. </p>",
               "copyright": "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God's Word has been dedicated to the public domain",
               "id": "JHN.3.16-JHN.3.19",
               "orgId": "JHN.3.16-JHN.3.19",
@@ -3744,7 +3752,7 @@
           "bibleId": "bba9f40183526463-01",
           "bookId": "GEN",
           "chapterId": "GEN.1",
-          "content": "<p class=\"s1\">The Creation</p><p class=\"r\">(<span id=\"JHN.1.1-JHN.1.5\">John 1:1\u20135</span>; <span id=\"HEB.11.1-HEB.11.3\">Hebrews 11:1\u20133</span>)</p><p class=\"m\"><span data-number=\"1\" data-sid=\"GEN 1:1\" class=\"v\">1</span>In the beginning God created the heavens and the earth.</p><p class=\"b\"></p><p class=\"m\"><span data-number=\"2\" data-sid=\"GEN 1:2\" class=\"v\">2</span>Now the earth was formless and void, and darkness was over the surface of the deep. And the Spirit of God was hovering over the surface of the waters.</p><p class=\"s2\">The First Day</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"3\" data-sid=\"GEN 1:3\" class=\"v\">3</span>And God said, \u201cLet there be light,\u201d  and there was light. <span data-number=\"4\" data-sid=\"GEN 1:4\" class=\"v\">4</span>And God saw that the light was good, and He separated the light from the darkness. <span data-number=\"5\" data-sid=\"GEN 1:5\" class=\"v\">5</span>God called the light \u201cday,\u201d and the darkness He called \u201cnight.\u201d</p><p data-vid=\"GEN 1:5\" class=\"b\"></p><p data-vid=\"GEN 1:5\" class=\"pmo\">And there was evening, and there was morning\u2014the first day.</p><p class=\"s2\">The Second Day</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"6\" data-sid=\"GEN 1:6\" class=\"v\">6</span>And God said, \u201cLet there be an expanse  between the waters, to separate the waters from the waters.\u201d <span data-number=\"7\" data-sid=\"GEN 1:7\" class=\"v\">7</span>So God made the expanse and separated the waters beneath it from the waters above. And it was so. <span data-number=\"8\" data-sid=\"GEN 1:8\" class=\"v\">8</span>God called the expanse \u201csky.\u201d</p><p data-vid=\"GEN 1:8\" class=\"b\"></p><p data-vid=\"GEN 1:8\" class=\"pmo\">And there was evening, and there was morning\u2014the second day.</p><p class=\"s2\">The Third Day</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"9\" data-sid=\"GEN 1:9\" class=\"v\">9</span>And God said, \u201cLet the waters under the sky be gathered into one place, so that the dry land may appear.\u201d And it was so. <span data-number=\"10\" data-sid=\"GEN 1:10\" class=\"v\">10</span>God called the dry land \u201cearth,\u201d and the gathering of waters He called \u201cseas.\u201d And God saw that it was good.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"11\" data-sid=\"GEN 1:11\" class=\"v\">11</span>Then God said, \u201cLet the earth bring forth vegetation: seed-bearing plants and fruit trees, each bearing fruit with seed according to its kind.\u201d And it was so. <span data-number=\"12\" data-sid=\"GEN 1:12\" class=\"v\">12</span>The earth produced vegetation: seed-bearing plants according to their kinds and trees bearing fruit with seed according to their kinds. And God saw that it was good.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"13\" data-sid=\"GEN 1:13\" class=\"v\">13</span>And there was evening, and there was morning\u2014the third day.</p><p class=\"s2\">The Fourth Day</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"14\" data-sid=\"GEN 1:14\" class=\"v\">14</span>And God said, \u201cLet there be lights in the expanse of the sky to distinguish between the day and the night, and let them be signs to mark the seasons and days and years. <span data-number=\"15\" data-sid=\"GEN 1:15\" class=\"v\">15</span>And let them serve as lights in the expanse of the sky to shine upon the earth.\u201d And it was so.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"16\" data-sid=\"GEN 1:16\" class=\"v\">16</span>God made two great lights: the greater light to rule the day and the lesser light to rule the night. And He made the stars as well.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"17\" data-sid=\"GEN 1:17\" class=\"v\">17</span>God set these lights in the expanse of the sky to shine upon the earth, <span data-number=\"18\" data-sid=\"GEN 1:18\" class=\"v\">18</span>to preside over the day and the night, and to separate the light from the darkness. And God saw that it was good.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"19\" data-sid=\"GEN 1:19\" class=\"v\">19</span>And there was evening, and there was morning\u2014the fourth day.</p><p class=\"s2\">The Fifth Day</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"20\" data-sid=\"GEN 1:20\" class=\"v\">20</span>And God said, \u201cLet the waters teem with living creatures, and let birds fly above the earth in the open expanse of the sky.\u201d <span data-number=\"21\" data-sid=\"GEN 1:21\" class=\"v\">21</span>So God created the great sea creatures and every living thing that moves, with which the waters teemed according to their kinds, and every bird of flight after its kind. And God saw that it was good.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"22\" data-sid=\"GEN 1:22\" class=\"v\">22</span>Then God blessed them and said, \u201cBe fruitful and multiply and fill the waters of the seas, and let birds multiply on the earth.\u201d</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"23\" data-sid=\"GEN 1:23\" class=\"v\">23</span>And there was evening, and there was morning\u2014the fifth day.</p><p class=\"s2\">The Sixth Day</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"24\" data-sid=\"GEN 1:24\" class=\"v\">24</span>And God said, \u201cLet the earth bring forth living creatures according to their kinds: livestock, land crawlers, and beasts of the earth according to their kinds.\u201d And it was so. <span data-number=\"25\" data-sid=\"GEN 1:25\" class=\"v\">25</span>God made the beasts of the earth according to their kinds, the livestock according to their kinds, and everything that crawls upon the earth according to its kind. And God saw that it was good.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"26\" data-sid=\"GEN 1:26\" class=\"v\">26</span>Then God said, \u201cLet Us make man in Our image, after Our likeness, to rule over the fish of the sea and the birds of the air, over the livestock, and over all the earth itself  and every creature that crawls upon it.\u201d</p><p class=\"b\"></p><p class=\"q1\"><span data-number=\"27\" data-sid=\"GEN 1:27\" class=\"v\">27</span>So God created man in His own image;</p><p data-vid=\"GEN 1:27\" class=\"q2\">in the image of God He created him;</p><p data-vid=\"GEN 1:27\" class=\"q2\">male and female He created them.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"28\" data-sid=\"GEN 1:28\" class=\"v\">28</span>God blessed them and said to them, \u201cBe fruitful and multiply, and fill the earth and subdue it; rule over the fish of the sea and the birds of the air and every creature that crawls upon the earth.\u201d</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"29\" data-sid=\"GEN 1:29\" class=\"v\">29</span>Then God said, \u201cBehold, I have given you every seed-bearing plant on the face of all the earth, and every tree whose fruit contains seed. They will be yours for food. <span data-number=\"30\" data-sid=\"GEN 1:30\" class=\"v\">30</span>And to every beast of the earth and every bird of the air and every creature that crawls upon the earth\u2014everything that has the breath of life in it\u2014I have given every green plant for food.\u201d And it was so.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"31\" data-sid=\"GEN 1:31\" class=\"v\">31</span>And God looked upon all that He had made, and indeed, it was very good.</p><p data-vid=\"GEN 1:31\" class=\"b\"></p><p data-vid=\"GEN 1:31\" class=\"pmo\">And there was evening, and there was morning\u2014the sixth day.</p>",
+          "content": "<p class=\"s1\">The Creation</p><p class=\"r\">(<span id=\"JHN.1.1-JHN.1.5\">John 1:1\u20135</span>; <span id=\"HEB.11.1-HEB.11.3\">Hebrews 11:1\u20133</span>)</p><p class=\"m\"><span data-number=\"1\" data-sid=\"GEN 1:1\" class=\"v\">1</span>In the beginning God created the heavens and the earth.</p><p class=\"b\"></p><p class=\"m\"><span data-number=\"2\" data-sid=\"GEN 1:2\" class=\"v\">2</span>Now the earth was formless and void, and darkness was over the surface of the deep. And the Spirit of God was hovering over the surface of the waters.</p><p class=\"s2\">The First Day</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"3\" data-sid=\"GEN 1:3\" class=\"v\">3</span>And God said, \u201cLet there be light,\u201d and there was light. <span data-number=\"4\" data-sid=\"GEN 1:4\" class=\"v\">4</span>And God saw that the light was good, and He separated the light from the darkness. <span data-number=\"5\" data-sid=\"GEN 1:5\" class=\"v\">5</span>God called the light \u201cday,\u201d and the darkness He called \u201cnight.\u201d</p><p data-vid=\"GEN 1:5\" class=\"b\"></p><p data-vid=\"GEN 1:5\" class=\"pmo\">And there was evening, and there was morning\u2014the first day.</p><p class=\"s2\">The Second Day</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"6\" data-sid=\"GEN 1:6\" class=\"v\">6</span>And God said, \u201cLet there be an expanse between the waters, to separate the waters from the waters.\u201d <span data-number=\"7\" data-sid=\"GEN 1:7\" class=\"v\">7</span>So God made the expanse and separated the waters beneath it from the waters above. And it was so. <span data-number=\"8\" data-sid=\"GEN 1:8\" class=\"v\">8</span>God called the expanse \u201csky.\u201d</p><p data-vid=\"GEN 1:8\" class=\"b\"></p><p data-vid=\"GEN 1:8\" class=\"pmo\">And there was evening, and there was morning\u2014the second day.</p><p class=\"s2\">The Third Day</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"9\" data-sid=\"GEN 1:9\" class=\"v\">9</span>And God said, \u201cLet the waters under the sky be gathered into one place, so that the dry land may appear.\u201d And it was so. <span data-number=\"10\" data-sid=\"GEN 1:10\" class=\"v\">10</span>God called the dry land \u201cearth,\u201d and the gathering of waters He called \u201cseas.\u201d And God saw that it was good.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"11\" data-sid=\"GEN 1:11\" class=\"v\">11</span>Then God said, \u201cLet the earth bring forth vegetation: seed-bearing plants and fruit trees, each bearing fruit with seed according to its kind.\u201d And it was so. <span data-number=\"12\" data-sid=\"GEN 1:12\" class=\"v\">12</span>The earth produced vegetation: seed-bearing plants according to their kinds and trees bearing fruit with seed according to their kinds. And God saw that it was good.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"13\" data-sid=\"GEN 1:13\" class=\"v\">13</span>And there was evening, and there was morning\u2014the third day.</p><p class=\"s2\">The Fourth Day</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"14\" data-sid=\"GEN 1:14\" class=\"v\">14</span>And God said, \u201cLet there be lights in the expanse of the sky to distinguish between the day and the night, and let them be signs to mark the seasons and days and years. <span data-number=\"15\" data-sid=\"GEN 1:15\" class=\"v\">15</span>And let them serve as lights in the expanse of the sky to shine upon the earth.\u201d And it was so.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"16\" data-sid=\"GEN 1:16\" class=\"v\">16</span>God made two great lights: the greater light to rule the day and the lesser light to rule the night. And He made the stars as well.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"17\" data-sid=\"GEN 1:17\" class=\"v\">17</span>God set these lights in the expanse of the sky to shine upon the earth, <span data-number=\"18\" data-sid=\"GEN 1:18\" class=\"v\">18</span>to preside over the day and the night, and to separate the light from the darkness. And God saw that it was good.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"19\" data-sid=\"GEN 1:19\" class=\"v\">19</span>And there was evening, and there was morning\u2014the fourth day.</p><p class=\"s2\">The Fifth Day</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"20\" data-sid=\"GEN 1:20\" class=\"v\">20</span>And God said, \u201cLet the waters teem with living creatures, and let birds fly above the earth in the open expanse of the sky.\u201d <span data-number=\"21\" data-sid=\"GEN 1:21\" class=\"v\">21</span>So God created the great sea creatures and every living thing that moves, with which the waters teemed according to their kinds, and every bird of flight after its kind. And God saw that it was good.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"22\" data-sid=\"GEN 1:22\" class=\"v\">22</span>Then God blessed them and said, \u201cBe fruitful and multiply and fill the waters of the seas, and let birds multiply on the earth.\u201d</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"23\" data-sid=\"GEN 1:23\" class=\"v\">23</span>And there was evening, and there was morning\u2014the fifth day.</p><p class=\"s2\">The Sixth Day</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"24\" data-sid=\"GEN 1:24\" class=\"v\">24</span>And God said, \u201cLet the earth bring forth living creatures according to their kinds: livestock, land crawlers, and beasts of the earth according to their kinds.\u201d And it was so. <span data-number=\"25\" data-sid=\"GEN 1:25\" class=\"v\">25</span>God made the beasts of the earth according to their kinds, the livestock according to their kinds, and everything that crawls upon the earth according to its kind. And God saw that it was good.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"26\" data-sid=\"GEN 1:26\" class=\"v\">26</span>Then God said, \u201cLet Us make man in Our image, after Our likeness, to rule over the fish of the sea and the birds of the air, over the livestock, and over all the earth itself and every creature that crawls upon it.\u201d</p><p class=\"b\"></p><p class=\"q1\"><span data-number=\"27\" data-sid=\"GEN 1:27\" class=\"v\">27</span>So God created man in His own image;</p><p data-vid=\"GEN 1:27\" class=\"q2\">in the image of God He created him;</p><p data-vid=\"GEN 1:27\" class=\"q2\">male and female He created them.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"28\" data-sid=\"GEN 1:28\" class=\"v\">28</span>God blessed them and said to them, \u201cBe fruitful and multiply, and fill the earth and subdue it; rule over the fish of the sea and the birds of the air and every creature that crawls upon the earth.\u201d</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"29\" data-sid=\"GEN 1:29\" class=\"v\">29</span>Then God said, \u201cBehold, I have given you every seed-bearing plant on the face of all the earth, and every tree whose fruit contains seed. They will be yours for food. <span data-number=\"30\" data-sid=\"GEN 1:30\" class=\"v\">30</span>And to every beast of the earth and every bird of the air and every creature that crawls upon the earth\u2014everything that has the breath of life in it\u2014I have given every green plant for food.\u201d And it was so.</p><p class=\"b\"></p><p class=\"pmo\"><span data-number=\"31\" data-sid=\"GEN 1:31\" class=\"v\">31</span>And God looked upon all that He had made, and indeed, it was very good.</p><p data-vid=\"GEN 1:31\" class=\"b\"></p><p data-vid=\"GEN 1:31\" class=\"pmo\">And there was evening, and there was morning\u2014the sixth day.</p>",
           "copyright": "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God's Word has been dedicated to the public domain",
           "firstVerseId": "GEN.1.1",
           "firstVerseOrgId": "GEN.1.1",
@@ -3815,7 +3823,7 @@
           "bibleId": "bba9f40183526463-01",
           "bookId": "REV",
           "chapterId": "REV.22",
-          "content": "    \n [21] The grace of the Lord Jesus  be with all the saints.\n    \nAmen.\n",
+          "content": "    \n [21] The grace of the Lord Jesus be with all the saints.\n    \nAmen.\n",
           "copyright": "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God's Word has been dedicated to the public domain",
           "id": "REV.22.21",
           "next": {},
@@ -3859,7 +3867,7 @@
               "crossReferences": false,
               "divineName": "none",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
               "sectionHeadings": true,
@@ -4024,7 +4032,7 @@
               "crossReferences": false,
               "divineName": "none",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
               "sectionHeadings": true,
@@ -4064,7 +4072,7 @@
               "crossReferences": false,
               "divineName": "smallCaps",
               "footnotes": false,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
               "sectionHeadings": false,
@@ -4109,7 +4117,7 @@
               "crossReferences": true,
               "divineName": "smallCaps",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": false,
               "sectionHeadings": false,
@@ -4224,7 +4232,7 @@
             "nameLocal": "Christian Standard Bible",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-20T11:43:04.000Z"
+            "updatedAt": "2026-12-22T07:03:53.000Z"
           },
           {
             "abbreviation": "engDRA",
@@ -4244,7 +4252,7 @@
               "crossReferences": false,
               "divineName": "none",
               "footnotes": false,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
               "sectionHeadings": false,
@@ -4264,7 +4272,7 @@
             "nameLocal": "Douay-Rheims American 1899",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-20T06:11:40.000Z"
+            "updatedAt": "2026-12-23T07:01:50.000Z"
           },
           {
             "abbreviation": "FBV",
@@ -4284,7 +4292,7 @@
               "crossReferences": false,
               "divineName": "none",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": false,
               "sectionHeadings": false,
@@ -4324,7 +4332,7 @@
               "crossReferences": false,
               "divineName": "none",
               "footnotes": false,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": false,
               "sectionHeadings": false,
@@ -4364,7 +4372,7 @@
               "crossReferences": false,
               "divineName": "none",
               "footnotes": false,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": false,
               "sectionHeadings": false,
@@ -4449,7 +4457,7 @@
               "crossReferences": false,
               "divineName": "marked",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
               "sectionHeadings": true,
@@ -4679,7 +4687,7 @@
               "crossReferences": false,
               "divineName": "none",
               "footnotes": false,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": false,
               "sectionHeadings": false,
@@ -4819,7 +4827,7 @@
             "nameLocal": "New King James Version",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2025-10-28T16:18:52.000Z"
+            "updatedAt": "2026-12-16T07:02:49.000Z"
           },
           {
             "abbreviation": "engRV",
@@ -4879,7 +4887,7 @@
               "crossReferences": false,
               "divineName": "none",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": false,
               "poetry": false,
               "sectionHeadings": false,
@@ -4919,7 +4927,7 @@
               "crossReferences": false,
               "divineName": "marked",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
               "sectionHeadings": true,
@@ -4959,7 +4967,7 @@
               "crossReferences": false,
               "divineName": "none",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
               "sectionHeadings": false,
@@ -5044,7 +5052,7 @@
               "crossReferences": false,
               "divineName": "none",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
               "sectionHeadings": true,
@@ -5064,7 +5072,7 @@
             "nameLocal": "The Text-Critical English New Testament",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-20T05:00:37.000Z"
+            "updatedAt": "2026-12-22T07:01:44.000Z"
           },
           {
             "abbreviation": "T4T",
@@ -5084,7 +5092,7 @@
               "crossReferences": false,
               "divineName": "smallCaps",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
               "sectionHeadings": true,
@@ -5104,7 +5112,7 @@
             "nameLocal": "Translation for Translators",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-20T10:26:24.000Z"
+            "updatedAt": "2026-12-22T07:02:47.000Z"
           },
           {
             "abbreviation": "WEB",
@@ -5151,7 +5159,7 @@
             "nameLocal": "World English Bible",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-24T07:09:07.000Z"
+            "updatedAt": "2026-12-24T07:05:18.000Z"
           },
           {
             "abbreviation": "WEB",
@@ -5198,7 +5206,7 @@
             "nameLocal": "World English Bible",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-24T07:09:08.000Z"
+            "updatedAt": "2026-12-24T07:06:06.000Z"
           },
           {
             "abbreviation": "WEB",
@@ -5245,7 +5253,7 @@
             "nameLocal": "World English Bible",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-24T07:09:27.000Z"
+            "updatedAt": "2026-12-24T07:06:06.000Z"
           },
           {
             "abbreviation": "WEB",
@@ -5272,7 +5280,7 @@
               "crossReferences": true,
               "divineName": "none",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
               "sectionHeadings": false,
@@ -5292,7 +5300,7 @@
             "nameLocal": "World English Bible",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-24T07:09:37.000Z"
+            "updatedAt": "2026-12-24T07:06:07.000Z"
           },
           {
             "abbreviation": "WEBBE",
@@ -5306,21 +5314,21 @@
               }
             ],
             "dblId": "7142879509583d59",
-            "description": "Ecumenical",
-            "descriptionLocal": "Ecumenical",
+            "description": "Protestant",
+            "descriptionLocal": "Protestant",
             "features": {
               "crossReferences": true,
               "divineName": "none",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
-              "sectionHeadings": true,
-              "verseRanges": true,
+              "sectionHeadings": false,
+              "verseRanges": false,
               "verseSegments": false,
               "wordsOfJesus": true
             },
-            "id": "7142879509583d59-01",
+            "id": "7142879509583d59-04",
             "language": {
               "id": "eng",
               "name": "English",
@@ -5332,7 +5340,7 @@
             "nameLocal": "World English Bible British Edition",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-24T07:07:54.000Z"
+            "updatedAt": "2026-12-24T07:05:18.000Z"
           },
           {
             "abbreviation": "WEBBE",
@@ -5372,7 +5380,47 @@
             "nameLocal": "World English Bible British Edition",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-24T07:07:56.000Z"
+            "updatedAt": "2026-12-24T07:05:18.000Z"
+          },
+          {
+            "abbreviation": "WEBBE",
+            "abbreviationLocal": "WEBBE",
+            "audioBibles": [],
+            "countries": [
+              {
+                "id": "GB",
+                "name": "United Kingdom of Great Britain and Northern Ireland",
+                "nameLocal": "United Kingdom of Great Britain and Northern Ireland"
+              }
+            ],
+            "dblId": "7142879509583d59",
+            "description": "Ecumenical",
+            "descriptionLocal": "Ecumenical",
+            "features": {
+              "crossReferences": true,
+              "divineName": "none",
+              "footnotes": true,
+              "introductions": true,
+              "mappedVerses": true,
+              "poetry": true,
+              "sectionHeadings": true,
+              "verseRanges": true,
+              "verseSegments": false,
+              "wordsOfJesus": true
+            },
+            "id": "7142879509583d59-01",
+            "language": {
+              "id": "eng",
+              "name": "English",
+              "nameLocal": "English",
+              "script": "Latin",
+              "scriptDirection": "LTR"
+            },
+            "name": "World English Bible British Edition",
+            "nameLocal": "World English Bible British Edition",
+            "relatedDbl": null,
+            "type": "text",
+            "updatedAt": "2026-12-24T07:05:18.000Z"
           },
           {
             "abbreviation": "WEBBE",
@@ -5412,87 +5460,7 @@
             "nameLocal": "World English Bible British Edition",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-24T07:08:10.000Z"
-          },
-          {
-            "abbreviation": "WEBBE",
-            "abbreviationLocal": "WEBBE",
-            "audioBibles": [],
-            "countries": [
-              {
-                "id": "GB",
-                "name": "United Kingdom of Great Britain and Northern Ireland",
-                "nameLocal": "United Kingdom of Great Britain and Northern Ireland"
-              }
-            ],
-            "dblId": "7142879509583d59",
-            "description": "Protestant",
-            "descriptionLocal": "Protestant",
-            "features": {
-              "crossReferences": true,
-              "divineName": "none",
-              "footnotes": true,
-              "introductions": true,
-              "mappedVerses": true,
-              "poetry": true,
-              "sectionHeadings": false,
-              "verseRanges": false,
-              "verseSegments": false,
-              "wordsOfJesus": true
-            },
-            "id": "7142879509583d59-04",
-            "language": {
-              "id": "eng",
-              "name": "English",
-              "nameLocal": "English",
-              "script": "Latin",
-              "scriptDirection": "LTR"
-            },
-            "name": "World English Bible British Edition",
-            "nameLocal": "World English Bible British Edition",
-            "relatedDbl": null,
-            "type": "text",
-            "updatedAt": "2026-11-24T07:08:14.000Z"
-          },
-          {
-            "abbreviation": "engWEBU",
-            "abbreviationLocal": "WEBU",
-            "audioBibles": [],
-            "countries": [
-              {
-                "id": "US",
-                "name": "United States of America",
-                "nameLocal": "United States of America"
-              }
-            ],
-            "dblId": "72f4e6dc683324df",
-            "description": "Ecumenical",
-            "descriptionLocal": "Ecumenical",
-            "features": {
-              "crossReferences": true,
-              "divineName": "none",
-              "footnotes": true,
-              "introductions": true,
-              "mappedVerses": true,
-              "poetry": true,
-              "sectionHeadings": true,
-              "verseRanges": true,
-              "verseSegments": false,
-              "wordsOfJesus": true
-            },
-            "id": "72f4e6dc683324df-01",
-            "language": {
-              "id": "eng",
-              "name": "English",
-              "nameLocal": "English",
-              "script": "Latin",
-              "scriptDirection": "LTR"
-            },
-            "name": "World English Bible Updated",
-            "nameLocal": "World English Bible Updated",
-            "relatedDbl": null,
-            "type": "text",
-            "updatedAt": "2026-11-24T07:04:49.000Z"
+            "updatedAt": "2026-12-24T07:05:20.000Z"
           },
           {
             "abbreviation": "engWEBU",
@@ -5512,7 +5480,7 @@
               "crossReferences": true,
               "divineName": "none",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
               "sectionHeadings": false,
@@ -5532,7 +5500,7 @@
             "nameLocal": "World English Bible Updated",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-24T07:04:56.000Z"
+            "updatedAt": "2026-12-24T07:03:16.000Z"
           },
           {
             "abbreviation": "engWEBU",
@@ -5572,7 +5540,47 @@
             "nameLocal": "World English Bible Updated",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-24T07:05:01.000Z"
+            "updatedAt": "2026-12-24T07:03:17.000Z"
+          },
+          {
+            "abbreviation": "engWEBU",
+            "abbreviationLocal": "WEBU",
+            "audioBibles": [],
+            "countries": [
+              {
+                "id": "US",
+                "name": "United States of America",
+                "nameLocal": "United States of America"
+              }
+            ],
+            "dblId": "72f4e6dc683324df",
+            "description": "Ecumenical",
+            "descriptionLocal": "Ecumenical",
+            "features": {
+              "crossReferences": true,
+              "divineName": "none",
+              "footnotes": true,
+              "introductions": true,
+              "mappedVerses": true,
+              "poetry": true,
+              "sectionHeadings": true,
+              "verseRanges": true,
+              "verseSegments": false,
+              "wordsOfJesus": true
+            },
+            "id": "72f4e6dc683324df-01",
+            "language": {
+              "id": "eng",
+              "name": "English",
+              "nameLocal": "English",
+              "script": "Latin",
+              "scriptDirection": "LTR"
+            },
+            "name": "World English Bible Updated",
+            "nameLocal": "World English Bible Updated",
+            "relatedDbl": null,
+            "type": "text",
+            "updatedAt": "2026-12-24T07:03:17.000Z"
           },
           {
             "abbreviation": "engWEBUS",
@@ -5591,21 +5599,21 @@
               }
             ],
             "dblId": "32664dc3288a28df",
-            "description": "Orthodox",
-            "descriptionLocal": "Orthodox",
+            "description": "Protestant",
+            "descriptionLocal": "Protestant",
             "features": {
               "crossReferences": true,
               "divineName": "none",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
-              "sectionHeadings": true,
-              "verseRanges": true,
+              "sectionHeadings": false,
+              "verseRanges": false,
               "verseSegments": false,
               "wordsOfJesus": true
             },
-            "id": "32664dc3288a28df-03",
+            "id": "32664dc3288a28df-02",
             "language": {
               "id": "eng",
               "name": "English",
@@ -5617,7 +5625,7 @@
             "nameLocal": "World English Bible, American English Edition, without Strong's Numbers",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2024-06-28T16:05:13.000Z"
+            "updatedAt": "2026-12-24T07:01:58.000Z"
           },
           {
             "abbreviation": "engWEBUS",
@@ -5662,52 +5670,7 @@
             "nameLocal": "World English Bible, American English Edition, without Strong's Numbers",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-24T07:02:19.000Z"
-          },
-          {
-            "abbreviation": "engWEBUS",
-            "abbreviationLocal": "WEBUS",
-            "audioBibles": [],
-            "countries": [
-              {
-                "id": "US",
-                "name": "United States of America",
-                "nameLocal": "United States of America"
-              },
-              {
-                "id": "CA",
-                "name": "Canada",
-                "nameLocal": "Canada"
-              }
-            ],
-            "dblId": "32664dc3288a28df",
-            "description": "Protestant",
-            "descriptionLocal": "Protestant",
-            "features": {
-              "crossReferences": true,
-              "divineName": "none",
-              "footnotes": true,
-              "introductions": true,
-              "mappedVerses": true,
-              "poetry": true,
-              "sectionHeadings": false,
-              "verseRanges": false,
-              "verseSegments": false,
-              "wordsOfJesus": true
-            },
-            "id": "32664dc3288a28df-02",
-            "language": {
-              "id": "eng",
-              "name": "English",
-              "nameLocal": "English",
-              "script": "Latin",
-              "scriptDirection": "LTR"
-            },
-            "name": "World English Bible, American English Edition, without Strong's Numbers",
-            "nameLocal": "World English Bible, American English Edition, without Strong's Numbers",
-            "relatedDbl": null,
-            "type": "text",
-            "updatedAt": "2026-11-24T07:02:27.000Z"
+            "updatedAt": "2026-12-24T07:01:58.000Z"
           },
           {
             "abbreviation": "WMB",
@@ -5727,7 +5690,7 @@
               "crossReferences": true,
               "divineName": "none",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
               "sectionHeadings": false,
@@ -5747,7 +5710,7 @@
             "nameLocal": "World Messianic Bible",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-25T07:08:27.000Z"
+            "updatedAt": "2026-12-18T07:05:04.000Z"
           },
           {
             "abbreviation": "WMBBE",
@@ -5837,7 +5800,7 @@
               "crossReferences": true,
               "divineName": "none",
               "footnotes": true,
-              "introductions": true,
+              "introductions": false,
               "mappedVerses": true,
               "poetry": true,
               "sectionHeadings": false,
@@ -5857,7 +5820,7 @@
             "nameLocal": "World Messianic Bible British Edition",
             "relatedDbl": null,
             "type": "text",
-            "updatedAt": "2026-11-25T07:02:25.000Z"
+            "updatedAt": "2026-12-18T07:02:05.000Z"
           }
         ]
       },
